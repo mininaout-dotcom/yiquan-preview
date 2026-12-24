@@ -76,7 +76,10 @@ for (const way of all('.way')) {
   way.addEventListener('blur', () => {
     if (way === activeWay) showWay(null);
   });
-  way.addEventListener('click', () => showWay(way === activeWay ? null : way));
+  way.addEventListener('click', e => {
+    if (e.pointerType === 'mouse' && way.matches(':hover')) showWay(way);
+    else showWay(way === activeWay ? null : way);
+  });
 }
 document.addEventListener('pointerdown', e => {
   if (activeWay && !activeWay.contains(e.target)) showWay(null);
@@ -91,7 +94,6 @@ function show(dialog) {
   if (!dialog.open) dialog.showModal();
   lock();
   dialog.scrollTop = 0;
-  dialog.querySelector('.dismiss').focus({preventScroll:true});
 }
 function hide(dialog) {
   if (dialog.classList.contains('leaving')) return;
@@ -105,8 +107,10 @@ all('dialog').forEach(dialog => {
   dialog.addEventListener('cancel', e => { e.preventDefault(); hide(dialog); });
   dialog.addEventListener('click', e => { if (e.target === dialog) hide(dialog); });
 });
+booking.addEventListener('keydown', () => booking.classList.remove('via-pointer'));
 all('[data-book]').forEach(link => link.onclick = e => {
   e.preventDefault();
+  booking.classList.toggle('via-pointer', e.detail > 0);
   show(booking);
 });
 let reset;
@@ -247,23 +251,11 @@ playback.onclick = () => setPause(!root.classList.contains('paused'));
 setPause(reduce.matches);
 reduce.addEventListener('change', () => setPause(reduce.matches));
 
-// Reveal the native paragraph without changing the typesetting or splitting words.
-if ('IntersectionObserver' in window && !reduce.matches) {
-  const reveal = new IntersectionObserver(items => {
-    for (const entry of items) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('seen');
-      reveal.unobserve(entry.target);
-    }
-  }, {rootMargin:'0px 0px -2% 0px'});
-  all('[data-show],[data-lines]').forEach(el => reveal.observe(el));
-  root.classList.add('js');
-}
-
 const links = all('.navigation a');
 const sections = links.map(a => $(a.hash));
 const mountains = $('#mountains');
 const valley = $('.valley');
+const mist = $('.mist');
 const pagoda = $('.pagoda');
 const pagodaPhoto = $('.pagoda img');
 const shot = $('.landscape'), copy = $('.hero-copy'), controls = $('.hero-tools');
@@ -289,6 +281,8 @@ function onScroll() {
   }
   header.classList.toggle('solid', p > .12);
   root.classList.toggle('resting', y >= height - 76 || document.hidden);
+  const inView = r.bottom >= 0 && r.top <= innerHeight;
+  mountains.classList.toggle('in-view', inView && !document.hidden && !reduce.matches);
   if (!reduce.matches) {
     if (p !== previousHero) {
       shot.style.transform = 'translate3d(0,'+ (p * 18) +'%,0)';
@@ -297,9 +291,10 @@ function onScroll() {
       copy.style.transform = 'translate3d(0,'+(-p*60)+'px,0)';
       previousHero = p;
     }
-    if (r.bottom >= 0 && r.top <= innerHeight) {
+    if (inView) {
       const shift = ((innerHeight-r.top)/(innerHeight+r.height)-.5)*12;
       valley.style.transform='translate3d(0,'+shift+'%,0)';
+      mist.style.transform='translate3d(0,'+shift*.82+'%,0)';
     }
     if (scene.bottom >= 0 && scene.top <= innerHeight) {
       const progress = (innerHeight-scene.top)/(innerHeight+scene.height);
@@ -311,6 +306,7 @@ function onScroll() {
     copy.removeAttribute('style');
     controls.removeAttribute('style');
     valley.removeAttribute('style');
+    mist.removeAttribute('style');
     pagodaPhoto.removeAttribute('style');
   }
   const inactive = p > .32 && !reduce.matches;

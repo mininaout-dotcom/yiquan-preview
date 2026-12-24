@@ -1,0 +1,41 @@
+:root {
+  --ink:#191919;
+  --graphite:#333;
+  --line:rgba(24,24,24,.21);
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .js :is([data-lines],[data-show],.opening h1,.opening .lead,.category,.copy h2):not(.seen):not(:focus-within) {opacity:0}
+  .js .seen:is([data-show],.category,.opening .lead,.unsplit) {
+    animation:arrive .78s var(--ease) var(--wait,0ms) backwards;
+  }
+  .js .seen:is(.seal,.way) {animation-name:appear}
+  .opening .lead {--wait:190ms}
+  .method-detail,.school-teacher,.characters {--wait:110ms}
+  @keyframes arrive {from {opacity:0;translate:0 12px}}
+  @keyframes appear {from {opacity:0}}
+  /* The real heading retains its exact line boxes throughout the entrance. */
+  .in-print {position:relative;color:transparent!important}
+  .print-row {
+    position:absolute;left:0;right:0;display:block;pointer-events:none;user-select:none;
+    -webkit-user-select:none;clip-path:inset(-.045em -.16em);white-space:pre;
+  }
+  .print-row::before {
+    content:attr(data-row);display:block;white-space:pre;transform-origin:left bottom;
+    animation:lift-ink .86s var(--ease) both;animation-delay:inherit;
+  }
+  @keyframes lift-ink {
+    from {opacity:0;transform:translateY(104%) skewY(1.1deg)}
+    48% {opacity:1}
+    to {transform:none}
+  }
+  @view-transition {navigation:auto}
+  ::view-transition-old(root) {animation:page-out .32s ease-out both}
+  ::view-transition-new(root) {animation:page-in .5s var(--ease) both}
+  @keyframes page-out {to {opacity:0;transform:translateY(-10px)}}
+  @keyframes page-in {from {opacity:0;transform:translateY(18px)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+}

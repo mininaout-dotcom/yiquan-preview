@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 224 208" fill="#162b22" role="img" aria-labelledby="name">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 224 208" fill="#1b1b1b" role="img" aria-labelledby="name">
   <title id="name">Ицюань · Два дракона и жемчужина</title>
   <defs>
     <g id="dragon">
@@ -46,7 +46,7 @@
   <use xlink:href="#dragon" transform="translate(224 0) scale(-1 1)"/>
   <circle cx="112" cy="14" r="10.6"/>
   <!-- Seal script -->
-  <g fill="none" stroke="#162b22" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#1b1b1b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M89 36H135M93 36Q96 51 112 51T131 36M84 50Q112 82 140 50M112 51V81"/>
     <path d="M79 78V99C79 126 145 126 145 99V78M79 83H145M91 100H133"/>
     <path d="M102 132C70 117 62 152 85 152H95Q106 181 129 200M122 132C154 117 162 152 139 152H129Q124 168 112 182"/>
