@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title description">
+  <title id="title">Шаг на месте</title>
+  <desc id="description">Вид сверху. Опорная стопа внизу неподвижна. Свободная стопа движется вперёд, возвращается мимо лодыжки и продолжает путь назад и чуть в сторону.</desc>
+  <defs>
+    <path id="sole" d="M-104 1C-104 -19 -90 -30 -67 -30C-31 -30 5 -33 32 -39C56 -44 79 -39 96 -20C114 -1 107 28 82 37C53 48 22 36 -7 28C-35 20 -47 31 -68 31C-90 31 -104 20 -104 1Z"/>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)">
+      <path d="M1 0V8" stroke="#365d4d" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="500" fill="#f4f5f0"/>
+  <g stroke="#325944" fill="none" stroke-width="1.5" opacity=".38">
+    <path d="M53 328H947M325 202H948M427 134V398M805 142V273M178 87V215" stroke-dasharray="6 8"/>
+    <path d="M59 145H308M55 315V341M945 315V341"/>
+  </g>
+  <g stroke="#224b3b" stroke-width="2.7">
+    <g fill="#e1e9de" stroke-dasharray="8 7" stroke-width="2.3" opacity=".65">
+      <use href="#sole" x="178" y="145"/>
+      <use href="#sole" x="805" y="202"/>
+    </g>
+    <use href="#sole" x="500" y="202" fill="#f4f5f0"/>
+    <g transform="translate(500 328) scale(1 -1)">
+      <use href="#sole" fill="#bccfbd"/>
+      <use href="#sole" fill="url(#grain)"/>
+    </g>
+    <g stroke-width="1.65" fill="none" opacity=".6">
+      <path d="M411 202Q411 185 434 185M559 174Q582 178 591 196M413 328Q413 345 434 345M559 356Q582 352 591 334"/>
+      <path d="M428 192V212M418 202H438M428 318V338M418 328H438"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#a54b34" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M457 133H795M778 120L795 133 778 146"/>
+    <path d="M795 264C641 264 525 264 435 264S275 245 179 211M190 229L179 211 200 205"/>
+  </g>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-size="33" letter-spacing="-.8" fill="#183c2d" text-anchor="middle">
+    <text x="212" y="66">Назад и чуть в сторону</text>
+    <text x="808" y="66">Вперёд</text>
+    <text x="500" y="439">Опорная стопа</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title description">
+  <title id="title">Ладони на плавающей доске</title>
+  <desc id="description">Две стрелки сверху показывают, как ладони нажимают на доску. Две стрелки снизу показывают, как вода выталкивает её вверх.</desc>
+  <defs>
+    <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#c1d1c5" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#c1d1c5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)">
+      <path d="M1 0V8" stroke="#214c3b" opacity=".58" stroke-width="1.25"/>
+    </pattern>
+    <path id="arrow" d="M0 0V107M-13 91L0 107 13 91" stroke="#a54b34" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1000" height="500" fill="#f4f5f0"/>
+  <g stroke="#305747" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g transform="translate(500 260)">
+      <ellipse rx="430" ry="101" fill="url(#wash)" stroke="none"/>
+      <ellipse rx="371" ry="67" opacity=".42"/>
+      <ellipse rx="332" ry="56" opacity=".34"/>
+      <ellipse rx="412" ry="85" opacity=".24" stroke-dasharray="225 12 23 160 210 60 290 174 60 98" />
+      <path d="M-454 1C-453 59 -246 102 -30 105M451 -3C454 45 337 84 138 100" opacity=".4"/>
+      <path d="M-401 1Q-398 19 -365 29M398 -13Q411 6 385 19M-252 66Q-183 80 -95 82M140 79Q224 72 260 63" opacity=".68"/>
+      <path d="M-297 6H-429M-382 -16H-465M-454 28H-408M-376 45H-280M372 -10H459M301 17H416M380 41H448M240 56H351M-171 52H122M-69 72H16" opacity=".5"/>
+    </g>
+    <g stroke="#214435" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M179 243L409 299 821 231V250L409 318 179 262Z" fill="#acc0ad"/>
+      <path d="M179 243L409 299V318L179 262Z" fill="url(#grain)" stroke-width="2"/>
+      <path d="M179 243L591 175 821 231 409 299Z" fill="#f7f6ec"/>
+    </g>
+    <g opacity=".56" stroke-width="1.45">
+      <path d="M251 243L470 207M502 202L590 188M307 247L633 195M334 254Q384 247 425 236T539 218L608 206M626 204L656 199"/>
+      <path d="M355 263L465 244Q516 236 553 235T644 220L715 208M381 272L474 255M490 252L590 237M620 232L686 221"/>
+      <path d="M411 283L580 255Q647 247 679 236T758 225M461 284L564 267"/>
+      <path d="M444 304L565 284M586 280L683 264M719 259L793 247"/>
+    </g>
+    <path stroke-dasharray="4 7" d="M377 235V292M623 211V284" stroke="#71917b"/>
+  </g>
+  <use href="#arrow" transform="translate(377 97) scale(1 1.16)"/>
+  <use href="#arrow" transform="translate(623 97) scale(1 .94)"/>
+  <use href="#arrow" transform="translate(377 408) scale(1 -.81)"/>
+  <use href="#arrow" transform="translate(623 408) scale(1 -1.05)"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-size="33" letter-spacing="-.8" fill="#183c2d" text-anchor="middle">
+    <text x="500" y="67">Давление ладоней</text>
+    <text x="500" y="458">Отклик воды</text>
+  </g>
+</svg>
