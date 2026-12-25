@@ -64,25 +64,25 @@ function showWay(active) {
   activeWay?.setAttribute('aria-expanded','true');
 }
 for (const way of all('.way')) {
+  let pointerType;
+  way.addEventListener('pointerdown', e => { pointerType = e.pointerType; });
   way.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') showWay(way);
+    if (mouse.matches && e.pointerType === 'mouse') showWay(way);
   });
   way.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse' && way === activeWay) showWay(null);
-  });
-  way.addEventListener('focus', () => {
-    if (way.matches(':focus-visible')) showWay(way);
-  });
-  way.addEventListener('blur', () => {
-    if (way === activeWay) showWay(null);
+    if (mouse.matches && e.pointerType === 'mouse' && way === activeWay) showWay(null);
   });
   way.addEventListener('click', e => {
-    if (e.pointerType === 'mouse' && way.matches(':hover')) showWay(way);
+    // WebKit can label the click following a touch as a mouse event.
+    if (mouse.matches && e.detail && pointerType === 'mouse') showWay(way);
     else showWay(way === activeWay ? null : way);
   });
 }
-document.addEventListener('pointerdown', e => {
-  if (activeWay && !activeWay.contains(e.target)) showWay(null);
+document.addEventListener('click', e => {
+  if (!e.target.closest('.way')) showWay(null);
+});
+document.addEventListener('focusin', e => {
+  if (activeWay && !activeWay.contains(e.target) && e.target.matches(':focus-visible')) showWay(null);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') showWay(null);

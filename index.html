@@ -11,10 +11,10 @@
   <link rel="preload" href="inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="type.css?v=2">
-  <link rel="stylesheet" href="style.css?v=graphite2">
+  <link rel="stylesheet" href="style.css?v=goals1">
   <script src="type.js?v=2"></script>
   <script defer src="lenis.min.js"></script>
-  <script defer src="site.js?v=graphite2"></script>
+  <script defer src="site.js?v=goals1"></script>
   <script defer src="water.js"></script>
 </head>
 <body>
@@ -94,15 +94,15 @@
       <div class="history wrap">
         <h3 class="eyebrow" data-show>История стиля</h3>
         <div class="origin">
-          <p data-lines>Шаг начинается, пока обе стопы ещё на полу.</p>
-          <p class="origin-note" data-show>В 1920-е годы Ван Сянчжай создал Ицюань и положил в основу обучения неподвижную стойку. В ней ученик замечает малейший перенос веса. В поединке ему предстоит уловить такое же движение у соперника.</p>
+          <p data-lines>Шаг начинается с намерения, когда никакого движения ещё не началось.</p>
+          <p class="origin-note" data-show>В 1920-е годы Ван Сянчжай создал Ицюань и положил в основу обучения глубинную практику столбового стояния — Чжань Чжуан.</p>
           <a class="text-link" href="history.html" data-show>Как возник Ицюань <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
       <section id="directions" class="directions wrap" aria-labelledby="directions-title">
         <div class="directions-heading">
           <p class="eyebrow" data-show>Практика школы</p>
-          <h2 id="directions-title" data-lines>Чем полезен Ицюань</h2>
+          <h2 id="directions-title" data-lines>Цели Ицюань</h2>
         </div>
         <div class="three-ways">
           <button type="button" class="way" id="health" data-show aria-expanded="false"
@@ -111,9 +111,11 @@
             <span class="way-heading">
               <span class="way-symbol" lang="zh">养生</span>
               <span class="way-title" id="health-title">Оздоровление</span>
+              <span class="way-sub">Столбовое стояние</span>
+              <span class="way-reveal">
+                <span class="way-copy" id="health-copy">Фундамент всей практики Ицюань — оздоровительные столбы (<em>чжаньчжуан</em>). За внешней неподвижностью скрывается глубокая внутренняя работа сознания и тела, направленная на улучшение кровообращения, снятие хронического мышечного напряжения, укрепление суставов и позвоночника.</span>
+              </span>
             </span>
-            <span class="way-sub">Столбовое стояние</span>
-            <span class="way-copy" id="health-copy">Регулярная практика стойки помогает мышцам ног дольше выдерживать нагрузку.</span>
             <span class="way-toggle" aria-hidden="true"></span>
           </button>
           <button type="button" class="way" id="defence" data-show aria-expanded="false"
@@ -122,9 +124,11 @@
             <span class="way-heading">
               <span class="way-symbol" lang="zh">自卫</span>
               <span class="way-title" id="defence-title">Самозащита</span>
+              <span class="way-sub">Боевое направление</span>
+              <span class="way-reveal">
+                <span class="way-copy" id="defence-copy">Ицюань — прикладное боевое искусство без заученных комплексов и фиксированных приёмов. Боевые столбы, проба силы (<em>шили</em>), шаг трения (<em>моцабу</em>) и выброс силы (<em>фали</em>) формируют целостную упругую структуру тела, способную генерировать взрывное усилие. Парная практика развивает чувствительность, баланс и хладнокровие в реальных условиях.</span>
+              </span>
             </span>
-            <span class="way-sub">Боевое направление</span>
-            <span class="way-copy" id="defence-copy">При толчке партнёра перенос веса на заднюю ногу помогает удержать равновесие.</span>
             <span class="way-toggle" aria-hidden="true"></span>
           </button>
           <button type="button" class="way" id="development" data-show aria-expanded="false"
@@ -133,9 +137,11 @@
             <span class="way-heading">
               <span class="way-symbol" lang="zh">修身</span>
               <span class="way-title" id="development-title">Саморазвитие</span>
+              <span class="way-sub">Духовная практика</span>
+              <span class="way-reveal">
+                <span class="way-copy" id="development-copy">В Ицюань тренировка тела неразрывно связана с воспитанием воли, ясности ума и воинской нравственности. Работа с намерением (<em>инянь</em>) и медитативная природа столбового стояния учат наблюдать свои ощущения, мысли и эмоции. Практика формирует устойчивый характер, осознанность и внутренний покой — «тело воина и ум Будды».</span>
+              </span>
             </span>
-            <span class="way-sub">Духовная практика</span>
-            <span class="way-copy" id="development-copy">Практика стойки помогает точнее чувствовать сигналы тела, например биение сердца.</span>
             <span class="way-toggle" aria-hidden="true"></span>
           </button>
         </div>
@@ -173,7 +179,7 @@
           <div class="biography" id="bio-0" role="tabpanel" aria-labelledby="mentor-0" >
             <div class="bio-note">
               <h3>Ван Сянчжай</h3>
-              <p>Ван Сянчжай учился синъицюань у Го Юньшэня. В своей школе в Пекине он просил учеников объяснить цель каждого движения. Для чего вы подняли руку? Зачем сделали шаг?</p>
+              <p>С детства Ван Сянчжай обучался у легендарного мастера Синъицюань — Го Юньшэня. После смерти учителя он более десяти лет совершенствовал своё мастерство, встречаясь с выдающимися мастерами боевых искусств. Придя к выводу, что традиционные стили ушу теряют свою эффективность, Ван Сянчжай отказался от избыточных элементов и создал новую систему — Ицюань.</p>
               <a class="text-link" href="history.html">История стиля <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
             </div>
             <div class="offspring">
@@ -209,7 +215,7 @@
           <div class="biography" id="bio-3" role="tabpanel" aria-labelledby="mentor-3" hidden>
             <div class="bio-note">
               <h3>Николай Стёпкин</h3>
-              <p>Николай Стёпкин занимается Ицюань с 2012 года. Он прошёл две стажировки в Китае и преподаёт в Петербурге по методу Цуй Жуйбиня.</p>
+              <p>Николай Стёпкин занимается Ицюань с 2012 года. Является учеником Цуй Жуйбиня и регулярно проходит стажировки в Китае. Обучает Ицюань в Петербурге по методу «Драгоценная пагода».</p>
               <a class="text-link" href="#school">Школа в Петербурге <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
             </div>
             <div class="offspring today">
