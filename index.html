@@ -11,10 +11,12 @@
   <link rel="preload" href="inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="type.css?v=2">
-  <link rel="stylesheet" href="style.css?v=goals1">
+  <link rel="stylesheet" href="style.css?v=pagoda1">
+  <link rel="stylesheet" href="ascent.css">
   <script src="type.js?v=2"></script>
   <script defer src="lenis.min.js"></script>
-  <script defer src="site.js?v=goals1"></script>
+  <script defer src="site.js?v=pagoda1"></script>
+  <script defer src="ascent.js"></script>
   <script defer src="water.js"></script>
 </head>
 <body>
@@ -247,43 +249,117 @@
         </div>
         <a class="practice-link" data-show href="practice.html" aria-label="Читать статью о методе «Драгоценная пагода»">О методе <span class="round"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span></a>
       </div>
-      <div class="syllabus wrap">
+      <div class="syllabus wrap" id="syllabus">
         <div class="method-intro">
           <h3 class="eyebrow" data-show>Как строится практика</h3>
-          <p class="method-lead" data-lines>Цуй Жуйбинь сравнивает обучение с подъёмом по винтовой лестнице пагоды.</p>
-          <p class="method-detail" data-show>На каждом витке у знакомого упражнения появляется новая задача. Сначала ученик замечает, как распределён вес в стойке. Затем пробует остановить шаг и вернуть ногу. В паре проверяет, сможет ли сделать то же самое, когда партнёр давит на его руки.</p>
+          <p class="method-lead" data-lines>Цуй Жуйбинь сравнивает обучение с подъёмом по «Драгоценной пагоде».</p>
+          <p class="method-detail" data-show>Это поэтапная спиральная методика, созданная мастером Цуй Жуйбинем на основе традиции Яо Цзунсюня. Вместо заучивания множества форм ученик проходит семь базовых разделов по кругу — снова и снова возвращаясь к ним на более высоком уровне глубины и скорости.</p>
+          <p class="method-detail" data-show>Медленное, основательное начало выстраивает прочный фундамент, на котором каждый новый виток объединяет все навыки в единое целое.</p>
         </div>
-        <div class="techniques" data-show>
-          <details name="technique">
-            <summary><span class="term" lang="zh">站桩</span>Чжаньчжуан<span>Стояние столбом</span></summary>
-            <p>В стойке учимся чувствовать опору под стопами и расслаблять плечи.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">试力</span>Шили<span>Проба силы</span></summary>
-            <p>Медленно разводим руки, словно раздвигаем воду. Следим, как при этом меняется давление стоп на пол.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">摩擦步</span>Моцабу<span>Шаг трения</span></summary>
-            <p>Ведём стопу низко над полом. Перед самым касанием пробуем вернуть её назад, сохраняя равновесие.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">发力</span>Фали<span>Выпуск силы</span></summary>
-            <p>На мгновение соединяем усилия ног, корпуса и рук и тут же расслабляемся.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">试声</span>Шишэн<span>Проба звука</span></summary>
-            <p>Соединяем короткий звук с усилием. Постепенно звук становится едва слышным.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">推手</span>Туйшоу<span>Толкающие руки</span></summary>
-            <p>Сохраняем контакт предплечьями. По изменению давления определяем, куда партнёр собирается двигаться.</p>
-          </details>
-          <details name="technique">
-            <summary><span class="term" lang="zh">散打</span>Саньда<span>Свободный бой</span></summary>
-            <p>В учебном поединке учимся выбирать дистанцию и момент для действия.</p>
-          </details>
+        <div class="climb">
+          <div id="ascent" aria-hidden="true"></div>
+          <div class="practice-stage">
+            <figure class="section-view" aria-label="Семь ярусов Драгоценной пагоды с винтовой лестницей">
+              <figcaption class="eyebrow">Драгоценная пагода <span class="storey" aria-hidden="true"><span>01</span> / 07</span></figcaption>
+              <div class="tower">
+                <img class="still" loading="lazy" src="pagoda-0.webp" alt="">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+            </figure>
+            <div class="study-list" data-show>
+              <div class="stops" role="group" aria-label="Выбрать упражнение"></div>
+              <div class="techniques">
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-1" aria-controls="study-1" aria-expanded="true">
+                    <span class="term" lang="zh">站桩</span>Чжань Чжуан<span>Стояние столбом</span>
+                  </button>
+                  <div class="lesson-panel" id="study-1" role="region" aria-labelledby="exercise-1">
+                    <div class="lesson-in">
+                      <p>Фундамент всей системы. В неподвижной позиции учимся снимать лишнее напряжение, чувствовать опору и связывать тело в единую упругую структуру за счёт работы сознания.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-0.jpg" alt="Стопы на ширине плеч, руки округлены перед грудью"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-2" aria-controls="study-2" aria-expanded="true">
+                    <span class="term" lang="zh">试力</span>Шили<span>Проба силы</span>
+                  </button>
+                  <div class="lesson-panel" id="study-2" role="region" aria-labelledby="exercise-2">
+                    <div class="lesson-in">
+                      <p>Медленное, осознанное движение рук и корпуса. Переносим целостность и упругость столба в динамику, учась сохранять связь во всём теле в любой точке траектории.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-2.jpg" alt="Ладони развёрнуты вперёд и разведены в стороны"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-3" aria-controls="study-3" aria-expanded="true">
+                    <span class="term" lang="zh">摩擦步</span>Моцабу<span>Шаг трения</span>
+                  </button>
+                  <div class="lesson-panel" id="study-3" role="region" aria-labelledby="exercise-3">
+                    <div class="lesson-in">
+                      <p>Передвижения, в которых опора и баланс не теряются ни на мгновение. Учит двигаться плавно и устойчиво, сохраняя постоянную готовность к смене направления и действию.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-3.jpg" alt="Вес на опорной ноге, вторая стопа чуть приподнята"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-4" aria-controls="study-4" aria-expanded="true">
+                    <span class="term" lang="zh">发力</span>Фали<span>Выброс силы</span>
+                  </button>
+                  <div class="lesson-panel" id="study-4" role="region" aria-labelledby="exercise-4">
+                    <div class="lesson-in">
+                      <p>Перевод накопленной целостности в короткий, взрывной импульс. Учимся мгновенно объединять усилие всего тела и вкладывать его в удар или толчок с любой дистанции.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-4.jpg" alt="Широкая стойка, обе ладони направлены вперёд"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-5" aria-controls="study-5" aria-expanded="true">
+                    <span class="term" lang="zh">试声</span>Шишэн<span>Проба звука</span>
+                  </button>
+                  <div class="lesson-panel" id="study-5" role="region" aria-labelledby="exercise-5">
+                    <div class="lesson-in">
+                      <p>Работа с дыханием и голосом, синхронизированная с движением. Помогает глубже включать корпус, убирать внутренние зажимы и усиливать взрывную мощь <em>фали</em>.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-5.jpg" alt="Руки округлены перед животом, рот приоткрыт"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-6" aria-controls="study-6" aria-expanded="true">
+                    <span class="term" lang="zh">推手</span>Туйшоу<span>Толкающие руки</span>
+                  </button>
+                  <div class="lesson-panel" id="study-6" role="region" aria-labelledby="exercise-6">
+                    <div class="lesson-in">
+                      <p>Первый этап парной работы. В постоянном контакте с партнёром развиваем чувствительность, умение контролировать центр тяжести и перенаправлять усилие противника.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-6.jpg" alt="Партнёры соприкасаются предплечьями"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lesson">
+                  <button type="button" class="lesson-name" id="exercise-7" aria-controls="study-7" aria-expanded="true">
+                    <span class="term" lang="zh">散手</span>Саньшоу<span>Свободный бой</span>
+                  </button>
+                  <div class="lesson-panel" id="study-7" role="region" aria-labelledby="exercise-7">
+                    <div class="lesson-in">
+                      <p>Вершина прикладной подготовки без заранее заданных сценариев. Проверка всех освоенных навыков — структуры, передвижений, дистанции и выброса силы — в условиях свободного поединка.</p>
+                      <button class="study-photo" type="button" aria-label="Увеличить фотографию"><img loading="lazy" decoding="async" width="1120" height="898" src="study-7.jpg" alt="Партнёры стоят друг против друга с поднятыми руками"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <dialog id="study-view" aria-labelledby="study-label" data-lenis-prevent>
+        <div class="booking-head">
+          <span id="study-label"></span>
+          <button type="button" class="round dismiss" aria-label="Закрыть фотографию" autofocus>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg>
+          </button>
+        </div>
+        <img width="1120" height="898" alt="">
+      </dialog>
     </section>
 
     <section class="school" id="school" aria-labelledby="school-heading">

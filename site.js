@@ -376,11 +376,3 @@ onScroll();
   reduce.addEventListener('change', sync);
   sync();
 })();
-
-// Keep a single exercise open on browsers without native details grouping.
-const lessons = all('.techniques details');
-for (const row of lessons) {
-  row.addEventListener('toggle',()=> {
-    if (row.open) for (const other of lessons) if (other !== row) other.open=false;
-  });
-}
