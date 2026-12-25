@@ -134,7 +134,7 @@
     block.style.removeProperty('--panel');
     if (selected < 0 && pinned) select(0);
     if (pinned) {
-      const offset = width <= 700 ? 69 : 76;
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 76;
       const available = h - offset - 30;
       if (small) {
         const free = available - stage.querySelector('.study-list').offsetHeight - 12;
