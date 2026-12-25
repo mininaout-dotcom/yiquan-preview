@@ -299,7 +299,8 @@ const valley = $('.valley');
 const mist = $('.mist');
 const pagoda = $('.pagoda');
 const pagodaPhoto = $('.pagoda img');
-const schoolFrame = $('.school-frame');
+const schoolArchive = $('.school-archive');
+const schoolPortrait = $('.school-portrait');
 const schoolPhoto = $('.school-print');
 const shot = $('.landscape'), copy = $('.hero-copy'), controls = $('.hero-tools');
 const clamp = t=> Math.min(1,Math.max(0,t));
@@ -310,7 +311,9 @@ function onScroll() {
   const p = height ? clamp(y/height) : 1;
   const r = mountains?.getBoundingClientRect();
   const scene = pagoda.getBoundingClientRect();
-  const portrait = !reduce.matches && schoolFrame?.getBoundingClientRect();
+  // Measure the static grid cell, never the translated figure.
+  const portrait = !reduce.matches && schoolArchive?.getBoundingClientRect();
+  const portraitCenter = portrait && (innerHeight + header.offsetHeight) / 2;
   const i = y + innerHeight >= document.body.scrollHeight - 3 ? sections.length - 1
     : sections.findLastIndex(section => {
       const threshold = section.id==='contacts' ? header.offsetHeight+68 : innerHeight*.42;
@@ -344,11 +347,15 @@ function onScroll() {
       const progress = (innerHeight-scene.top)/(innerHeight+scene.height);
       pagodaPhoto.style.transform='translate3d(0,'+((progress-.58)*12)+'%,0)';
     }
-    if (portrait && portrait.bottom >= 0 && portrait.top <= innerHeight) {
-      // Move the photo and the wall retouch as one layer, leaving the caption still.
-      const progress = (innerHeight - portrait.top) / (innerHeight + portrait.height);
-      // Keep the travel inside the original floor space below the teacher's shoes.
-      schoolPhoto.style.transform = 'translate3d(0,' + (progress * 2.2 - 2.7) + '%,0)';
+    if (portrait && portrait.bottom >= -60 && portrait.top <= innerHeight + 60) {
+      // Concentrate the drift in the visible part of the scroll, easing at both ends.
+      const span = Math.max(innerHeight, portrait.height) * .8;
+      const t = clamp(.5 + (portraitCenter - portrait.top - portrait.height / 2) / span);
+      const phase = t * t * (3 - 2 * t);
+      const travel = Math.min(58, Math.max(28, innerWidth * .032));
+      schoolPortrait.style.transform = 'translate3d(0,' + ((phase * 2 - 1) * travel) + 'px,0)';
+      // Limit motion inside the frame to preserve the floor below the teacher's shoes.
+      schoolPhoto.style.transform = 'translate3d(0,' + (phase * 2.2 - 2.7) + '%,0)';
     }
   } else if (previousHero !== undefined || pagodaPhoto.hasAttribute('style') || schoolPhoto.style.transform) {
     previousHero = undefined;
@@ -358,6 +365,7 @@ function onScroll() {
     valley?.removeAttribute('style');
     mist?.removeAttribute('style');
     pagodaPhoto.removeAttribute('style');
+    schoolPortrait.style.removeProperty('transform');
     schoolPhoto.style.removeProperty('transform');
   }
   const inactive = p > .32 && !reduce.matches;
