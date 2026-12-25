@@ -742,7 +742,7 @@ p {text-wrap:pretty}
 .mentor-link:hover,.enrol-phone:hover,.enrol address a:hover,.footer-links a:hover {color:var(--graphite)}
 #mentor-3 {scroll-margin-top:26px}
 .school-archive {width:min(100%,29vw,585px);justify-self:center}
-.school-print {position:relative;filter:grayscale(1) sepia(.13);overflow:hidden}
+.school-print {position:relative;overflow:hidden}
 .school-print img {width:100%;height:auto}
 /* Continue the blank wall over the two top fixtures, leaving the photograph intact. */
 .school-print::after {
