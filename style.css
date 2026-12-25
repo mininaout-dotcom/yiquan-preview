@@ -742,11 +742,9 @@ p {text-wrap:pretty}
 .mentor-link:hover,.enrol-phone:hover,.enrol address a:hover,.footer-links a:hover {color:var(--graphite)}
 #mentor-3 {scroll-margin-top:26px}
 .school-archive {width:min(100%,29vw,585px);justify-self:center}
+.js .school-archive.seen {animation-name:appear}
 .school-frame {overflow:hidden;aspect-ratio:853/1280}
-.school-print {position:relative;overflow:hidden}
-@media (prefers-reduced-motion:no-preference) {
-  .school-frame .school-print {width:103%;margin-inline:-1.5%}
-}
+.school-print {position:relative;overflow:hidden;transform-origin:50% 100%}
 .school-print img {width:100%;height:auto}
 /* Continue the blank wall over the two top fixtures, leaving the photograph intact. */
 .school-print::after {
@@ -791,10 +789,10 @@ p {text-wrap:pretty}
   .practice-link .round {--round:40px}
   .method-lead {font-size:clamp(26px,6.9vw,38px);max-width:18em;line-height:1.14;margin:.8em 0}
   .method-detail {max-width:34em;line-height:1.42}
-  .school-in {display:block;padding-block:55px 58px}
+  .school-in {display:block;padding-block:55px 44px}
   .school h2 {font-size:clamp(32px,9.42vw,70px);margin-top:.57em;margin-bottom:.72em}
   .school-teacher {font-size:clamp(19px,5.32vw,32px);line-height:1.27}
-  .school-archive {width:min(79vw,360px);margin:54px auto 0}
+  .school-archive {width:min(79vw,360px);margin:38px auto 0}
   .school-archive figcaption {text-align:center;text-wrap:balance;font-size:clamp(13px,3.52vw,17px)}
 
   .enrol {display:block;scroll-margin-top:22px}
