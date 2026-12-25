@@ -744,8 +744,16 @@ p {text-wrap:pretty}
 .school-archive {width:min(100%,29vw,585px);justify-self:center}
 .js .school-archive.seen {animation-name:appear}
 .school-frame {overflow:hidden;aspect-ratio:853/1280}
-.school-print {position:relative;overflow:hidden;transform-origin:50% 100%}
+.school-print {position:relative}
 .school-print img {width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .js .school-print {width:103%;margin-inline:-1.5%}
+  /* Continue the last 2.5% of empty floor below the print for vertical travel. */
+  .js .school-print::before {
+    content:"";position:absolute;inset:97.5% 0 -3%;pointer-events:none;
+    background:url(stepkin-cui.jpg) center bottom / 100% 4000% no-repeat;
+  }
+}
 /* Continue the blank wall over the two top fixtures, leaving the photograph intact. */
 .school-print::after {
   content:"";position:absolute;inset:0;pointer-events:none;

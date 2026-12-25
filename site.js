@@ -349,9 +349,8 @@ function onScroll() {
       const span = Math.max(innerHeight, portrait.height) * .56;
       const t = clamp(.5 + (portraitCenter - portrait.top - portrait.height / 2) / span);
       const phase = t * t * (3 - 2 * t);
-      // Pan inside the fixed frame. A bottom pivot keeps the shoes and plaque in view.
-      const scale = 1.072 - phase * .047;
-      schoolPhoto.style.transform = `translate3d(0,${phase * 2.15}%,0) scale(${scale})`;
+      // Only the print moves. Keep both the plaque and the shoes inside the frame.
+      schoolPhoto.style.transform = `translate3d(0,${phase * 4.75 - 5.5}%,0)`;
     }
   } else if (previousHero !== undefined || pagodaPhoto.hasAttribute('style') || schoolPhoto.style.transform) {
     previousHero = undefined;

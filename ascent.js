@@ -16,7 +16,7 @@
   const ease = n => limit(n) ** 2 * (3 - 2 * limit(n));
   const two = n => String(n).padStart(2, '0');
   let current = -1, selected = -1, pinned = false, small, pin, step, start;
-  let nextFrame = 0, near = false, model, loading = false, stillFrame = 0;
+  let nextFrame = 0, near = false, model, loading = false, stillFrame = 0, jump = false;
   const tabs = buttons.map((button, i) => {
     const tab = document.createElement('button');
     tab.type = 'button';
@@ -52,6 +52,7 @@
     else window.scrollTo({top:y,behavior:'instant'});
     current = index;
     select(index);
+    jump = true;
     request();
   }
   stage.addEventListener('keydown', e => {
@@ -71,7 +72,7 @@
     if (loading || !pinned || !near) return;
     loading = true;
     const script = document.createElement('script');
-    script.src = 'tower.js';
+    script.src = 'tower.js?v=scroll2';
     script.onload = async () => {
       try {
         model = await window.buildPagoda(tower.querySelector('canvas'),() => {
@@ -79,13 +80,15 @@
           model = null;
           request();
         });
+        // Warm up the renderer while the text still covers the first view.
+        if (near && pinned) model.seek(0,0,small ? 1 : 0);
         request();
       } catch { /* The same views are available as prerendered stills. */ }
     };
     document.head.append(script);
   }
   function request() {
-    if (!nextFrame && pinned) nextFrame = requestAnimationFrame(paint);
+    if (!nextFrame && pinned && near) nextFrame = requestAnimationFrame(paint);
   }
   function paint() {
     nextFrame = 0;
@@ -117,9 +120,10 @@
         tower.style.setProperty('--focus',frame ? 1 : 0);
       }
     } else if (reveal > 0) {
-      model.seek(cut, landing, reveal);
-      tower.classList.add('drawn');
+      model.seek(cut, landing, reveal, jump);
+      if (!tower.classList.contains('drawn')) tower.classList.add('drawn');
     }
+    jump = false;
   }
   function layout() {
     const width = document.documentElement.clientWidth;
@@ -155,8 +159,10 @@
     }
     block.classList.toggle('is-pinned',pinned);
     current = -1;
+    jump = false;
     select(pinned ? 0 : Math.max(0,selected),true);
     if (pinned) { load(); paint(); }
+    else model?.stop();
     requestAnimationFrame(()=>block.classList.add('running'));
   }
   block.classList.add('enhanced');
@@ -167,7 +173,7 @@
     if (near) {
       load();
       request();
-    }
+    } else model?.stop();
   },{rootMargin:'1000px 0px'}).observe(climb);
   window.addEventListener('scroll',request,{passive:true});
   window.addEventListener('pageshow',request);
