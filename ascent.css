@@ -4,7 +4,6 @@
   --pin:90px;
   --rise:clamp(330px,54svh,740px);
   --row:clamp(46px,min(5.15vw,8.5svh),98px);
-  --shot:clamp(140px,min(14.4vw,25svh),290px);
   display:grid;grid-template-columns:var(--columns);align-items:start;justify-content:space-between;
   margin-block:clamp(62px,7vw,138px) clamp(80px,9vw,162px);
 }
@@ -37,10 +36,11 @@
   opacity:var(--focus,0)
 }
 .techniques {border-bottom:1px solid var(--line);min-width:0}
-.lesson {border-top:1px solid var(--line)}
+.lesson {--term-width:14%;border-top:1px solid var(--line)}
+.lesson-name,.lesson-in {padding-right:25px}
 .lesson-name {
-  display:grid;position:relative;align-items:center;width:100%;min-height:var(--row);padding:0 25px 0 0;
-  grid-template-columns:14% 41% 1fr;line-height:1.22;font-size:clamp(19px,1.72vw,32px);
+  display:grid;position:relative;align-items:center;width:100%;min-height:var(--row);
+  grid-template-columns:var(--term-width) 41% 1fr;line-height:1.22;font-size:clamp(19px,1.72vw,32px);
   font-weight:435;letter-spacing:-.045em;transition:color .25s;
 }
 .lesson-name:active,.stops button:active {transform:none}
@@ -53,16 +53,12 @@
 .lesson-name[aria-expanded=false]::before {transform:rotate(90deg)}
 @media(hover:hover) { .lesson-name:hover {color:#626262} }
 .lesson-panel {display:grid;grid-template-rows:1fr}
-.lesson-in {
-  display:grid;grid-template-columns:minmax(0,1fr) var(--shot);gap:clamp(12px,1.3vw,26px);
-  margin-left:13.5%;min-height:0;overflow:hidden;align-items:start
-}
+.lesson-in {min-height:0;overflow:hidden}
 .lesson-in p {
-  color:var(--soft);max-width:31em;font-size:clamp(16px,1.17vw,23px);line-height:1.42;
+  margin-left:var(--term-width);max-width:33em;
+  color:var(--soft);font-size:clamp(16px,1.17vw,23px);line-height:1.42;
   letter-spacing:-.025em;text-wrap:pretty;padding:0 0 1.35em
 }
-.lesson-in img {width:100%;height:auto;aspect-ratio:1120/898;object-fit:cover;filter:grayscale(1)}
-.study-photo {width:100%;cursor:zoom-in;margin-bottom:clamp(15px,2.4svh,40px)}
 .lesson-name[aria-expanded=false]+.lesson-panel {grid-template-rows:0fr;visibility:hidden}
 @media(min-width:901px) {
   .is-pinned .lesson-panel {grid-template-rows:var(--panel)}
@@ -74,19 +70,16 @@
 @media(prefers-reduced-motion:no-preference) {
   .running .lesson-panel {transition:grid-template-rows .48s cubic-bezier(.44,0,.15,1),visibility 0s}
   .running .lesson-name[aria-expanded=false]+.lesson-panel {transition-delay:0s,.48s}
-  .running .lesson-in :is(p,img) {transition:opacity .42s .13s,transform .6s var(--ease) .11s}
-  .running .lesson-name[aria-expanded=false]+.lesson-panel :is(p,img) {
+  .running .lesson-in p {transition:opacity .42s .13s,transform .6s var(--ease) .11s}
+  .running .lesson-name[aria-expanded=false]+.lesson-panel p {
     opacity:0;transform:translateY(-8px);transition:opacity .17s,transform .28s var(--ease)
   }
-  .running .lesson-name[aria-expanded=true]+.lesson-panel img {animation:study-print .63s var(--ease) both}
-  @keyframes study-print {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
 }
 @media(max-width:1200px) {
   .syllabus {--columns:40% 55%}
-  .lesson-in {margin-left:0}
 }
 @media(max-height:780px) {
-  .syllabus {--row:clamp(43px,min(4.8vw,8.05svh),65px);--shot:clamp(134px,min(14.4vw,24svh),195px)}
+  .syllabus {--row:clamp(43px,min(4.8vw,8.05svh),65px)}
   .lesson-in p {font-size:16px;line-height:1.36}
 }
 @media(max-width:900px) {
@@ -99,7 +92,7 @@
   .is-pinned .practice-stage {display:grid;grid-template-columns:1fr;gap:12px}
   .is-pinned .climb::after {height:calc(var(--rise) * 8)}
   .is-pinned #ascent {top:calc(var(--rise) - var(--pin) + 68px)}
-  .is-pinned .section-view {opacity:1;height:clamp(140px,39svh,510px)}
+  .is-pinned .section-view {opacity:1;height:clamp(140px,39svh,510px);background:var(--paper)}
   .is-pinned .study-list {grid-column:1}
   .is-pinned .stops {display:flex;justify-content:space-between;gap:5px}
   .stops button {
@@ -120,29 +113,15 @@
   .lesson-name {grid-template-columns:15% 42% 1fr;padding-right:19px;font-size:clamp(17px,4.52vw,22px)}
   .lesson-name span:last-child {font-size:clamp(12px,3.3vw,16px)}
   .enhanced .lesson-name::before,.enhanced .lesson-name::after {width:13px;right:0}
-  .lesson-in {grid-template-columns:1fr min(39%,230px);gap:14px}
-  .lesson-in p {font-size:clamp(15px,3.65vw,18px);line-height:1.36}
-  .lesson-in img {aspect-ratio:1/1}
-  .is-pinned .lesson-in p,.is-pinned .study-photo {padding-bottom:0;margin-bottom:0}
+  .lesson-in {padding-right:0}
+  .lesson-in p {margin-left:0;font-size:clamp(15px,3.65vw,18px);line-height:1.36}
+  .is-pinned .lesson-in p {padding-bottom:0}
 }
 @media(max-width:380px) {
   .lesson-name {font-size:16px;grid-template-columns:17% 40% 1fr}
   .lesson-name .term {font-size:13px}
   .is-pinned .lesson-name {font-size:18px}
-  .lesson-in {gap:11px;grid-template-columns:1fr 34%}
 }
 @media (prefers-reduced-motion:reduce) {
   .lesson-name::before,.lesson-name::after {transition:none!important}
-}
-.study-photo:focus-visible {outline-offset:-3px}
-#study-view {width:min(94vw,calc((92svh - 68px) * 1.247),1120px);border-radius:0}
-#study-view::backdrop {background:rgb(24 24 24 / 63%);backdrop-filter:none}
-#study-view .booking-head {padding:10px 12px 10px clamp(14px,2vw,24px);gap:10px}
-#study-label {font-size:clamp(14px,1.4vw,23px);line-height:1.16;letter-spacing:-.03em}
-#study-view > img {width:100%;height:auto;filter:grayscale(1)}
-#study-view .dismiss:focus {outline:none}
-#study-view .dismiss:focus-visible {outline:1px solid;outline-offset:1px}
-#study-view.via-pointer .dismiss:focus {outline:none}
-@media (max-width:900px) {
-  .is-pinned .section-view {background:var(--paper)}
 }

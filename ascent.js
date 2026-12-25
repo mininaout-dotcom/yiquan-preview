@@ -10,31 +10,6 @@
   const rows = [...stage.querySelectorAll('.lesson')];
   const buttons = rows.map(row => row.querySelector('button'));
   const panels = rows.map(row => row.querySelector('.lesson-in'));
-  const viewer = document.getElementById('study-view');
-  const enlarged = viewer.querySelector('img');
-  const title = viewer.querySelector('#study-label');
-  const studies = panels.map(panel => panel.querySelector('img'));
-  panels.forEach((panel, i) => {
-    const photo = panel.querySelector('.study-photo');
-    const image = studies[i];
-    // Retry an interrupted lazy request once, including failures before this script ran.
-    const retry = () => {
-      image.removeEventListener('error',retry);
-      setTimeout(() => { if (!image.naturalWidth) image.src=image.src; },350+i*110);
-    };
-    image.addEventListener('error',retry);
-    if (image.complete && !image.naturalWidth) retry();
-    const label = Array.from(buttons[i].childNodes,n=>n.textContent.trim()).filter(Boolean).join(' · ');
-    photo.setAttribute('aria-label','Увеличить фотографию — '+label);
-    photo.addEventListener('click', () => {
-      viewer.classList.toggle('via-pointer', photo.matches(':focus-visible') === false);
-      enlarged.src = image.src;
-      enlarged.alt = image.alt;
-      title.textContent = label;
-      show(viewer);
-    });
-  });
-  viewer.addEventListener('keydown', () => viewer.classList.remove('via-pointer'));
   const stops = stage.querySelector('.stops');
   const compact = matchMedia('(max-width:900px)');
   const limit = n => Math.min(1, Math.max(0, n));
@@ -172,7 +147,7 @@
       }
       if (pinned) {
         const content = Math.max(stage.offsetHeight,small ? 0 : intro.offsetHeight);
-        block.style.setProperty('--stage-min',stage.offsetHeight+'px');
+        block.style.setProperty('--stage-min',content+'px');
         pin = offset + Math.max(14,Math.floor((h - offset - content)/2));
         block.style.setProperty('--pin',pin+'px');
         step = (climb.offsetHeight - stage.offsetHeight)/(start + 7);
@@ -190,8 +165,6 @@
   new IntersectionObserver(([entry])=>{
     near = entry.isIntersecting;
     if (near) {
-      // Load even the collapsed panels before a quick swipe or direct selection.
-      for (const img of studies) img.loading = 'eager';
       load();
       request();
     }

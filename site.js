@@ -114,7 +114,7 @@ all('[data-book]').forEach(link => link.onclick = e => {
   show(booking);
 });
 let reset;
-$('.copy').onclick = async function () {
+booking.querySelector('.copy-number').onclick = async function () {
   const number = $('.phone').getAttribute('href').slice(4);
   const label = this.querySelector('span');
   let copied = false;
@@ -247,13 +247,54 @@ function setPause(paused) {
   playback.title = paused ? 'Включить анимацию' : 'Остановить анимацию';
   playback.setAttribute('aria-label',playback.title);
 }
-playback.onclick = () => setPause(!root.classList.contains('paused'));
-setPause(reduce.matches);
-reduce.addEventListener('change', () => setPause(reduce.matches));
+if (playback) {
+  playback.onclick = () => setPause(!root.classList.contains('paused'));
+  setPause(reduce.matches);
+  reduce.addEventListener('change', () => setPause(reduce.matches));
+}
 
 const links = all('.navigation a');
 const sections = links.map(a => $(a.hash));
 const mountains = $('#mountains');
+// Shuffle each set without repeating the last saying at the boundary.
+function rotateSayings() {
+  const box = $('.sayings');
+  if (!box) return;
+  const quotes = [...box.querySelectorAll('figure')];
+  const key = 'yiquan.lastSaying';
+  let previous, active, timer, visible = false, remaining = [];
+  try { previous = Number(sessionStorage.getItem(key) ?? -1); } catch {}
+  function advance() {
+    if (!remaining.length) remaining = quotes.map((_, i) => i);
+    const choices = remaining.filter(i => i !== previous);
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    remaining.splice(remaining.indexOf(next), 1);
+    previous = next;
+    active = quotes[next];
+    quotes.forEach(quote => {
+      if (quote === active) quote.removeAttribute('aria-hidden');
+      else quote.setAttribute('aria-hidden', 'true');
+    });
+    try { sessionStorage.setItem(key, next); } catch {}
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!visible || document.hidden || reduce.matches || root.classList.contains('paused')) return;
+    const words = active.querySelector('blockquote').textContent.trim().split(/\s+/).length;
+    timer = setTimeout(advance, Math.max(8500, 2600 + words * 390));
+  }
+  if (quotes.length < 2) return;
+  advance();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .65;
+    schedule();
+  }, {threshold:.65}).observe(box);
+  document.addEventListener('visibilitychange', schedule);
+  playback.addEventListener('click', schedule);
+  reduce.addEventListener('change', schedule);
+}
+rotateSayings();
 const valley = $('.valley');
 const mist = $('.mist');
 const pagoda = $('.pagoda');
@@ -263,9 +304,9 @@ const clamp = t=> Math.min(1,Math.max(0,t));
 let queued = false, previous = -2, previousHero;
 function onScroll() {
   const y = Math.max(0, window.scrollY);
-  const height = hero.offsetHeight;
-  const p = clamp(y/height);
-  const r = mountains.getBoundingClientRect();
+  const height = hero?.offsetHeight || 0;
+  const p = height ? clamp(y/height) : 1;
+  const r = mountains?.getBoundingClientRect();
   const scene = pagoda.getBoundingClientRect();
   const i = y + innerHeight >= document.body.scrollHeight - 3 ? sections.length - 1
     : sections.findLastIndex(section => {
@@ -281,10 +322,10 @@ function onScroll() {
   }
   header.classList.toggle('solid', p > .12);
   root.classList.toggle('resting', y >= height - 76 || document.hidden);
-  const inView = r.bottom >= 0 && r.top <= innerHeight;
-  mountains.classList.toggle('in-view', inView && !document.hidden && !reduce.matches);
+  const inView = r && r.bottom >= 0 && r.top <= innerHeight;
+  mountains?.classList.toggle('in-view', inView && !document.hidden && !reduce.matches);
   if (!reduce.matches) {
-    if (p !== previousHero) {
+    if (hero && p !== previousHero) {
       shot.style.transform = 'translate3d(0,'+ (p * 18) +'%,0)';
       copy.style.opacity = 1 - clamp(p*2.35);
       controls.style.opacity = 1 - clamp(p*3.1);
@@ -300,17 +341,17 @@ function onScroll() {
       const progress = (innerHeight-scene.top)/(innerHeight+scene.height);
       pagodaPhoto.style.transform='translate3d(0,'+((progress-.58)*12)+'%,0)';
     }
-  } else if (previousHero !== undefined) {
+  } else if (previousHero !== undefined || pagodaPhoto.hasAttribute('style')) {
     previousHero = undefined;
-    shot.removeAttribute('style');
-    copy.removeAttribute('style');
-    controls.removeAttribute('style');
-    valley.removeAttribute('style');
-    mist.removeAttribute('style');
+    shot?.removeAttribute('style');
+    copy?.removeAttribute('style');
+    controls?.removeAttribute('style');
+    valley?.removeAttribute('style');
+    mist?.removeAttribute('style');
     pagodaPhoto.removeAttribute('style');
   }
   const inactive = p > .32 && !reduce.matches;
-  if (controls.inert !== inactive) controls.inert = inactive;
+  if (controls && controls.inert !== inactive) controls.inert = inactive;
   queued = false;
 }
 function requestScroll() {
@@ -327,7 +368,7 @@ onScroll();
 // Keep the full-resolution photo until the first decoded film frame is playing.
 // The same controller handles the pause button, offscreen state and tab changes.
 (() => {
-  const film = hero.querySelector('.film');
+  const film = hero?.querySelector('.film');
   if (!film) return;
   const ring = playback.querySelector('.track-run');
   let progress = 0;

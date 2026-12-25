@@ -125,8 +125,8 @@ dd {font-size:17px}
 dd span {display:block;margin-top:3px}
 dd .text-link {font-size:14px;margin-top:7px;gap:8px}
 .phone {width:100%;font-size:16px;min-height:54px}
-.copy {justify-content:center;margin:10px auto -12px;padding:12px 0;gap:7px;font-size:14px}
-.copy .icon {width:17px;height:17px}
+.copy-number {justify-content:center;margin:10px auto -12px;padding:12px 0;gap:7px;font-size:14px}
+.copy-number .icon {width:17px;height:17px}
 html.lenis,html.lenis body {height:auto}
 .lenis.lenis-stopped {overflow:clip}
 .lenis [data-lenis-prevent] {overscroll-behavior:contain}
@@ -195,17 +195,14 @@ body {font-kerning:normal}
 .landscape::after {content:''}
 .hero-copy,.hero-tools {position:absolute;bottom:clamp(42px,6.6svh,97px)}
 .hero-copy {left:calc(var(--pad) - .065em);pointer-events:none;font-size:clamp(115px,min(10.3vw,20.2svh),310px)}
-h1 {font-size:1em;font-weight:370;letter-spacing:-.073em;line-height:1.12;overflow:hidden;padding:.05em .12em .08em 0;margin:-.05em 0 -.08em}
+.hero-copy h1 {font-size:1em;font-weight:370;letter-spacing:-.073em;line-height:1.12;overflow:hidden;padding:.05em .12em .08em 0;margin:-.05em 0 -.08em}
 .kern {margin-left:.043em}
-.period {display:inline-block;margin-left:.018em;font-weight:455}
 .hero-copy p {padding-left:.43em;letter-spacing:-.044em;line-height:1.25;font-size:clamp(22px,2.05vw,52px);font-weight:400;margin-top:.58em;overflow:hidden}
 .hero-copy p span,h1>span {display:block;transform-origin:left bottom;animation:draw-line 1.12s var(--ease) both}
 .hero-copy p span {animation-duration:.95s;animation-delay:.21s}
-.hero-copy .period {animation:place-stop .68s var(--ease) .34s backwards}
 .hero-tools>* {animation:appear .84s ease-out .36s backwards}
 h1#main-title, #main-title>span {white-space:nowrap; text-wrap:nowrap; width:max-content}
 @keyframes draw-line {from{opacity:0;transform:translateY(110%) skewY(2deg)} 42% {opacity:1} to{transform:none}}
-@keyframes place-stop {from{opacity:0;transform:translateY(.16em)}}
 .hero-tools {right:var(--pad);display:flex;align-items:flex-end;gap:3vw}
 .explore {
   position:absolute;right:calc(50vw - var(--pad));transform:translateX(50%);
@@ -253,7 +250,7 @@ footer {background:#f8f8f8}
   .round:hover {background:var(--ink);border-color:var(--ink);color:white}
   .round:not(.dismiss):hover svg {transform:translateX(2px)}
   .articles a:hover img {transform:scale(1.05)}
-  .text-link:hover,.copy:hover,.visit p a:hover,summary:hover {color:#606060}
+  .text-link:hover,.copy-number:hover,.visit p a:hover,summary:hover {color:#606060}
 }
 
 @media(min-aspect-ratio:2/1) {
@@ -357,7 +354,7 @@ footer {background:#f8f8f8}
   .sunlight {display:none}
 }
 
-.actions,.navigation,.pill,.copy,.signature{display:flex;align-items:center}
+.actions,.navigation,.pill,.copy-number,.signature{display:flex;align-items:center}
 @media(max-width:920px){.navigation{align-items:stretch}}
 /* Maintain bright highlights through the opening, with shade below the white type. */
 .landscape::after {
@@ -386,6 +383,12 @@ footer {background:#f8f8f8}
   }
 }
 
+/* The history article flows into the same chapters as the home page. */
+.story {width:min(92.5%,1940px);margin:auto;padding:76px 0 clamp(72px,8vw,150px)}
+.story .opening .cover {max-width:min(1640px,100vw)}
+@media (max-width:700px) {
+  .story {padding-top:69px;width:89%}
+}
 /* Glossary and mountain panorama */
 [hidden] {display:none!important}
 :root {--paragraph:clamp(17px,1.31vw,25px)}
@@ -399,10 +402,38 @@ p {text-wrap:pretty}
 .characters dd {font-size:clamp(19px,1.6vw,30px);margin-top:.55em;line-height:1.25;letter-spacing:-.045em}
 .characters dd span {margin-top:5px;font-size:clamp(14px,1.07vw,19px);letter-spacing:-.02em;color:#666666}
 .meaning {font-size:clamp(21px,1.95vw,42px);line-height:1.24;letter-spacing:-.042em;max-width:27em;margin-top:clamp(36px,4vw,82px);text-wrap:balance}
-.vista.mountains {height:clamp(410px,50vw,88svh);isolation:isolate;background:#494949}
+.vista.mountains {
+  display:grid;grid-template-rows:1fr auto auto 1fr;justify-items:center;
+  height:auto;min-height:clamp(410px,50vw,88svh);padding:clamp(46px,4vw,108px) 0 34px;isolation:isolate;background:#494949;color:#fff
+}
 .mountains .valley {width:122%;max-width:none;left:-2%;object-position:43% 50%}
-.mountains::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e1e1e26,#19191970 50%,#19191938);pointer-events:none}
-.mountains .seal {z-index:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(100px,10.7vw,242px);height:auto;filter:brightness(0) invert(1);pointer-events:none}
+.mountains::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#1e1e1e26,#19191970 49%,#10151097 82%,#10151080)
+}
+.mountains .seal {
+  z-index:1;grid-row:2;position:relative;top:auto;width:clamp(100px,10.7vw,242px);height:auto;
+  filter:brightness(0) invert(1);pointer-events:none
+}
+.sayings {
+  --wait:180ms;grid-row:3;align-self:start;display:grid;z-index:1;
+  width:min(32em,100% - var(--pad) * 2);padding-top:clamp(26px,2.1vw,48px);
+  text-align:center;font-size:clamp(19px,1.58vw,34px);letter-spacing:-.032em;
+  text-shadow:0 1px 12px #1115
+}
+/* Reserve the longest quote's height without changing the position of the seal. */
+.sayings figure {grid-area:1/1}
+.sayings figure[aria-hidden="true"] {visibility:hidden;opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+  .sayings figure {transition:opacity .85s ease .55s,translate 1.05s var(--ease) .55s,visibility 0s .55s}
+  .sayings figure[aria-hidden="true"] {
+    translate:0 -.34em;transition:opacity .48s ease,translate .6s ease,visibility 0s .5s
+  }
+  .sayings figure:not([aria-hidden]) {animation:saying-in 1.05s var(--ease) .55s backwards}
+  @keyframes saying-in {from {translate:0 .55em}}
+}
+.sayings blockquote {margin:0;line-height:1.35;text-wrap:balance}
+.sayings figcaption {margin-top:1.25em;font-size:max(14px,.71em);line-height:1.3;letter-spacing:-.018em}
 /* Two thin banks at different depths. The static noise tile is composited below the seal. */
 @media (prefers-reduced-motion:no-preference) {
   .mist {
@@ -519,7 +550,9 @@ p {text-wrap:pretty}
   .characters dd {font-size:18px}
   .characters dd span {font-size:14px;text-wrap:balance}
   .meaning {font-size:20px;max-width:20em}
-  .vista.mountains {height:112vw;min-height:345px;max-height:70svh}
+  .vista.mountains {min-height:clamp(440px,112vw,70svh);padding-block:52px 36px}
+  .sayings {font-size:clamp(17px,4.55vw,21px);padding-block:28px 0}
+  .mountains::after {background:linear-gradient(180deg,#17191926,#15171875 34%,#101510a1 76%,#10151070)}
   .mountains .valley {width:100%;left:0;object-position:38% 50%}
   .history,.chapter-heading,.biography {display:block}
   .history {padding-block:66px 80px}
@@ -674,7 +707,10 @@ p {text-wrap:pretty}
   color:#fff;background:#4c4c4c;
 }
 .pagoda img,.pagoda::after {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pagoda img {z-index:-2;height:116%;top:-6%;object-fit:cover;object-position:68% 8%}
+.pagoda img {
+  z-index:-2;height:116%;top:-6%;object-fit:cover;object-position:68% 8%;
+  rotate:.35deg;scale:1.02
+}
 .pagoda::after {content:"";z-index:-1;background:linear-gradient(0deg,#101010c9,rgba(14,14,14,.32) 29%,transparent 55%)}
 .method-heading h2 {font-size:clamp(50px,5.65vw,134px);letter-spacing:-.069em;margin:.23em 0 -.074em -.04em;line-height:1.04}
 .practice-link {display:flex;gap:1.2em;align-items:center;font-size:clamp(16px,1.3vw,26px);font-weight:460;letter-spacing:-.032em}
