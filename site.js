@@ -299,6 +299,8 @@ const valley = $('.valley');
 const mist = $('.mist');
 const pagoda = $('.pagoda');
 const pagodaPhoto = $('.pagoda img');
+const schoolFrame = $('.school-frame');
+const schoolPhoto = $('.school-print');
 const shot = $('.landscape'), copy = $('.hero-copy'), controls = $('.hero-tools');
 const clamp = t=> Math.min(1,Math.max(0,t));
 let queued = false, previous = -2, previousHero;
@@ -308,6 +310,7 @@ function onScroll() {
   const p = height ? clamp(y/height) : 1;
   const r = mountains?.getBoundingClientRect();
   const scene = pagoda.getBoundingClientRect();
+  const portrait = !reduce.matches && schoolFrame?.getBoundingClientRect();
   const i = y + innerHeight >= document.body.scrollHeight - 3 ? sections.length - 1
     : sections.findLastIndex(section => {
       const threshold = section.id==='contacts' ? header.offsetHeight+68 : innerHeight*.42;
@@ -341,7 +344,13 @@ function onScroll() {
       const progress = (innerHeight-scene.top)/(innerHeight+scene.height);
       pagodaPhoto.style.transform='translate3d(0,'+((progress-.58)*12)+'%,0)';
     }
-  } else if (previousHero !== undefined || pagodaPhoto.hasAttribute('style')) {
+    if (portrait && portrait.bottom >= 0 && portrait.top <= innerHeight) {
+      // Move the photo and the wall retouch as one layer, leaving the caption still.
+      const progress = (innerHeight - portrait.top) / (innerHeight + portrait.height);
+      // Keep the travel inside the original floor space below the teacher's shoes.
+      schoolPhoto.style.transform = 'translate3d(0,' + (progress * 2.2 - 2.7) + '%,0)';
+    }
+  } else if (previousHero !== undefined || pagodaPhoto.hasAttribute('style') || schoolPhoto.style.transform) {
     previousHero = undefined;
     shot?.removeAttribute('style');
     copy?.removeAttribute('style');
@@ -349,6 +358,7 @@ function onScroll() {
     valley?.removeAttribute('style');
     mist?.removeAttribute('style');
     pagodaPhoto.removeAttribute('style');
+    schoolPhoto.style.removeProperty('transform');
   }
   const inactive = p > .32 && !reduce.matches;
   if (controls && controls.inert !== inactive) controls.inert = inactive;
