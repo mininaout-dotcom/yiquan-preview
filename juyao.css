@@ -37,28 +37,66 @@
 .juyao h3+p {margin-top:0}
 .juyao b {font-weight:550}
 
+/* Содержание */
+.overview {
+  max-width:calc(47 * clamp(18px,1.41vw,22px));
+  margin:0 auto clamp(62px,6.6vw,120px);
+}
+.overview h2 {margin-bottom:.82em}
+.overview ol {
+  margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(4,auto);
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;column-gap:6%;
+  counter-reset:chapter;
+}
+.overview li {counter-increment:chapter;border-top:1px solid var(--line)}
+.overview li:nth-child(4n) {border-bottom:1px solid var(--line)}
+.overview a {
+  display:flex;align-items:baseline;line-height:1.28;min-height:48px;height:100%;
+  font-size:clamp(17px,1.41vw,22px);letter-spacing:-.034em;padding:.9em 0;
+  text-wrap:balance;transition:color .25s;
+}
+.overview a::before {
+  content:counter(chapter,decimal-leading-zero);
+  flex:0 0 2.95em;font-size:.74em;font-variant-numeric:tabular-nums;
+  letter-spacing:-.015em;color:#686868;transition:translate .3s var(--ease);
+}
+@media (hover:hover) {
+  .overview a:hover {color:#646464}
+  .overview a:hover::before {translate:.32em}
+}
+@media (max-width:820px) {
+  .overview {max-width:35rem}
+  .overview ol {display:block}
+  .overview li:nth-child(4) {border-bottom:0}
+  .overview a {padding:.78em 0}
+}
+
 /* Стихотворение на веере */
 .juyao .dedication {
   display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;
-  gap:5%;max-width:1260px;padding:clamp(46px,5vw,85px) 4%;
+  column-gap:6%;max-width:1260px;padding:clamp(46px,5vw,85px) 4%;
   background:#f4f3ef;margin-block:clamp(46px,5vw,94px);scroll-margin-top:5vh;
+  font-family:Georgia,"Times New Roman",serif;
 }
-.dedication figcaption {text-align:center;line-height:1.28}
+.dedication .fan {grid-row:span 2}
 .dedication img {
-  width:min(100%,358px);height:auto;margin:0 auto 1.8em;
+  width:min(100%,358px);height:auto;margin:auto;
   mix-blend-mode:multiply;filter:grayscale(1) sepia(.1);
 }
-.dedication figcaption span {color:#505050;font-size:clamp(14px,1.08vw,17px)}
-.dedication figcaption strong {
-  display:block;font-weight:420;letter-spacing:-.05em;line-height:1.1;
-  max-width:11em;margin:.48em auto 0;font-size:clamp(26px,2.1vw,36px);text-wrap:balance;
-}
 .dedication .verse {
-  border:0;padding:0;max-width:none;margin:0;font-size:clamp(17px,1.29vw,20px);
-  letter-spacing:-.024em;font-weight:410;line-height:1.57;
+  border:0;padding:0;max-width:none;margin:0;font-size:clamp(18px,1.47vw,22px);
+  letter-spacing:-.014em;font-weight:400;line-height:1.47;
+}
+.poem-title {
+  font-size:1.44em;letter-spacing:-.034em;line-height:1.17;
+  text-wrap:balance;margin-bottom:1.13em;
 }
 .dedication .verse .stanza span {margin:0;text-wrap:balance}
-.stanza + .stanza {margin-top:1.18em}
+.stanza + .stanza {margin-top:1em}
+.dedication .poet {
+  text-align:right;margin:1.45em 0 0;font-size:clamp(20px,1.65vw,26px);
+  font-style:italic;letter-spacing:-.02em;color:var(--ink);
+}
 
 .juyao .posture {margin-block:2.1em;border-bottom:1px solid var(--line)}
 .posture>div {display:grid;grid-template-columns:24% 1fr;gap:4%;border-top:1px solid var(--line);padding-block:1em}
@@ -115,9 +153,10 @@ svg.drawing {
   .trace:hover {background:var(--ink);color:#fff;border-color:var(--ink)}
 }
 @media (max-width:1060px) {
-  .juyao .dedication {grid-template-columns:1fr;gap:2em;max-width:43em;padding-inline:5%}
-  .dedication img {width:min(79%,314px);margin-bottom:1.3em}
-  .dedication .verse {justify-self:center}
+  .juyao .dedication {grid-template-columns:minmax(0,max-content);justify-content:center;max-width:43em;padding-inline:5%}
+  .dedication .fan {grid-row:auto;margin-bottom:1.8em}
+  .dedication img {width:min(79%,306px)}
+  .poem-title {text-align:center}
 }
 @media (max-width:800px) {
   .juyao .portrait-mount {grid-template-columns:1fr 64% 1fr}
@@ -133,7 +172,7 @@ svg.drawing {
   .posture dt {margin-bottom:.32em}
   .juyao :is(.note,.colophon) {font-size:15px}
   .juyao .dedication {margin-inline:calc(50% - 50vw);padding-inline:5.5vw}
-  .dedication .verse {font-size:clamp(16px,4.2vw,18px)}
+  .dedication .verse {font-size:clamp(17px,4.45vw,19px)}
   .comparison .paper-field {flex-direction:column;gap:6vw}
   .comparison .paper-field img:first-child {width:56%}
   .comparison .paper-field img:last-child {width:100%}
