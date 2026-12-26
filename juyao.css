@@ -1,43 +1,42 @@
 /* Ицюань цзюйяо • Длинная статья */
 .juyao .portrait-mount {
-  grid-template-columns:1fr min(52%,676px) 1fr;
+  grid-template-columns:1fr min(56%,756px) 1fr;
   padding-block:clamp(34px,4.2vw,72px);
 }
 .juyao .portrait-mount figcaption {letter-spacing:-.04em}
-.juyao .credits {margin-inline:auto}
-.juyao .credits .original-link {min-height:40px}
-#contents {max-width:calc(47 * clamp(18px,1.41vw,22px));margin:auto}
-#contents ol {
-  margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(4,auto);
-  grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;column-gap:7%;
-}
-#contents a {
-  display:flex;align-items:baseline;gap:1.2em;line-height:1.25;font-size:clamp(17px,1.52vw,24px);
-  letter-spacing:-.037em;border-top:1px solid var(--line);padding:.92em 0;transition:color .25s;
-}
-#contents li:nth-child(4n) {border-bottom:1px solid var(--line)}
-#contents span,.chapter-top {font-size:clamp(14px,1.08vw,17px);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#595959}
-#contents span {transition:translate .24s var(--ease)}
-.juyao .copy {margin-top:clamp(76px,8.5vw,154px)}
-.juyao .chapter-top {
-  max-width:calc(35 * clamp(18px,1.41vw,22px));display:flex;align-items:center;
-  justify-content:space-between;margin-bottom:1.3em;border-bottom:1px solid var(--line);
-}
-.chapter-top a {display:flex;align-items:center;min-height:44px;gap:.45em;transition:color .25s}
-.chapter-top a span {font-size:1.24em}
-.chapter-top + h2 {margin-top:0}
+.juyao .copy + .copy {margin-top:clamp(62px,6.6vw,120px)}
 .juyao .byline {color:#505050;letter-spacing:-.025em;font-size:.86em;max-width:40.69em}
 .juyao h3 {
   font-size:1.31em;line-height:1.17;letter-spacing:-.041em;margin-block:1.95em .76em;
-  max-width:26.71em;text-wrap:balance;font-weight:490;
+  max-width:26.71em;text-wrap:balance;font-weight:435;
 }
 .juyao .plate+h3 {margin-top:0}
 .juyao h3+p {margin-top:0}
 .juyao b {font-weight:550}
-.juyao .verse {font-size:1em;max-width:35em;letter-spacing:-.023em;line-height:1.56}
-.juyao .verse img {width:min(44%,209px);height:auto;margin:0 auto 2em;filter:grayscale(1) sepia(.12)}
-.juyao .verse span {margin:0;padding-left:1.1em}
-.juyao .verse span:nth-of-type(4),.juyao .verse span:nth-of-type(7),.juyao .verse span:nth-of-type(10) {margin-top:1em}
+
+/* Стихотворение на веере */
+.juyao .dedication {
+  display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;
+  gap:5%;max-width:1260px;padding:clamp(46px,5vw,85px) 4%;
+  background:#f4f3ef;margin-block:clamp(46px,5vw,94px);scroll-margin-top:5vh;
+}
+.dedication figcaption {text-align:center;line-height:1.28}
+.dedication img {
+  width:min(100%,358px);height:auto;margin:0 auto 1.8em;
+  mix-blend-mode:multiply;filter:grayscale(1) sepia(.1);
+}
+.dedication figcaption span {color:#505050;font-size:clamp(14px,1.08vw,17px)}
+.dedication figcaption strong {
+  display:block;font-weight:420;letter-spacing:-.05em;line-height:1.1;
+  max-width:11em;margin:.48em auto 0;font-size:clamp(26px,2.1vw,36px);text-wrap:balance;
+}
+.dedication .verse {
+  border:0;padding:0;max-width:none;margin:0;font-size:clamp(17px,1.29vw,20px);
+  letter-spacing:-.024em;font-weight:410;line-height:1.57;
+}
+.dedication .verse .stanza span {margin:0;text-wrap:balance}
+.stanza + .stanza {margin-top:1.18em}
+
 .juyao .posture {margin-block:2.1em;border-bottom:1px solid var(--line)}
 .posture>div {display:grid;grid-template-columns:24% 1fr;gap:4%;border-top:1px solid var(--line);padding-block:1em}
 .posture dt {font-weight:525;letter-spacing:-.032em}
@@ -54,24 +53,33 @@
 }
 .juyao .colophon {margin-top:4em}
 .juyao .paper-field img {filter:grayscale(1) sepia(.09)}
+.juyao .document img {width:min(100%,800px)}
+.juyao .document img[width="499"] {width:min(100%,640px)}
+.juyao .plate-id {align-self:flex-start;flex-shrink:0}
 .comparison img:first-child {width:27%;max-width:312px}
 .comparison img:last-child {width:68%;max-width:720px}
-.duo img:first-child {width:36%;max-width:234px}
-.duo img:last-child {width:42%;max-width:277px}
+.duo img:first-child {width:36%;max-width:288px}
+.duo img:last-child {width:42%;max-width:342px}
 .duo .paper-field {gap:8%}
 .juyao .diagram .paper-field {flex-direction:column;gap:0}
-svg.drawing {width:100%;height:auto;display:block;stroke:#252525;fill:none;stroke-width:2}
-.drawing .guide {stroke:#ababab;stroke-width:1.25}
-.drawing .fine,.drawing .detail {stroke:#626262;stroke-width:1.6;fill:none}
+svg.drawing {
+  width:100%;max-width:760px;height:auto;display:block;
+  stroke:#252525;fill:none;stroke-width:2;
+}
+.drawing .guide {stroke:#999;stroke-width:1.65}
+.drawing .fine,.drawing .detail {stroke:#585858;stroke-width:1.8;fill:none}
 .drawing .sole {stroke-width:2.35;stroke:#353535}
 .drawing .ghost {fill:#e9e9e9;stroke:#858585;stroke-dasharray:6 7}
-.drawing .force {stroke:#1b1b1b;stroke-width:3.3;marker-end:url(#nib)}
-.drawing .inner-axis {stroke-dasharray:4 6;stroke-width:1.6;stroke:#595959}
+.drawing .force {stroke:#1b1b1b;stroke-width:3.3}
 .drawing text {
-  font:430 29px/1.1 Inter,'Helvetica Neue',Arial,sans-serif;
+  font:410 31px/1.1 Inter,'Helvetica Neue',Arial,sans-serif;
   letter-spacing:-1px;stroke:none;fill:#282828;
 }
-.drawing .amount {font-size:52px;letter-spacing:-3px}
+.drawing .axis-name {font-size:34px;font-weight:510}
+.drawing .hint {font-size:29px;fill:#444}
+.drawing .centre {font-size:29px;font-weight:490}
+.drawing .degree {font-size:26px}
+.drawing .amount {font-size:48px;letter-spacing:-2px}
 .trace {
   min-height:44px;padding:.45em 1.15em;border-radius:100px;border:1px solid #bbb;
   font:450 clamp(14px,1.08vw,17px)/1.2 Inter,'Helvetica Neue',Arial,sans-serif;
@@ -81,33 +89,28 @@ svg.drawing {width:100%;height:auto;display:block;stroke:#252525;fill:none;strok
 .trace::before {content:'';display:inline-block;margin-right:.65em;border-block:.34em solid transparent;border-left:.53em solid currentColor}
 .trace[data-playing]::before {background:currentColor;border:0;width:.63em;height:.63em}
 @media (hover:hover) {
-  #contents a:hover {color:#646464}
-  #contents a:hover span {translate:.25em}
-  .chapter-top a:hover {color:var(--ink)}
   .trace:hover {background:var(--ink);color:#fff;border-color:var(--ink)}
+}
+@media (max-width:1060px) {
+  .juyao .dedication {grid-template-columns:1fr;gap:2em;max-width:43em;padding-inline:5%}
+  .dedication img {width:min(79%,314px);margin-bottom:1.3em}
+  .dedication .verse {justify-self:center}
 }
 @media (max-width:800px) {
   .juyao .portrait-mount {grid-template-columns:1fr 64% 1fr}
   .juyao .portrait figcaption {font-size:14px;gap:.4em}
-  #contents ol {column-gap:4%}
-  #contents a {gap:.75em}
 }
 @media (max-width:700px) {
-  .juyao .credits {gap:.55em 1.3em}
   .juyao .portrait-mount {grid-template-columns:1fr 68% 1fr;padding-block:7vw}
   .juyao .chinese-title {font-size:6.7vw}
   .juyao .portrait figcaption {font-size:clamp(12px,3.3vw,16px);line-height:1.2}
   .juyao .portrait figcaption span {display:none}
-  #contents ol {display:block}
-  #contents li:nth-child(4) {border-bottom:none}
-  #contents a {gap:1.25em;font-size:18px;padding:.78em 0}
-  .juyao .chapter-top {margin-bottom:1.1em}
   .juyao h3 {max-width:none;line-height:1.21;letter-spacing:-.035em}
   .posture>div {display:block}
   .posture dt {margin-bottom:.32em}
   .juyao :is(.note,.colophon) {font-size:15px}
-  .drawing text {font-size:31px}
-  .juyao .verse {font-size:.98em}
+  .juyao .dedication {margin-inline:calc(50% - 50vw);padding-inline:5.5vw}
+  .dedication .verse {font-size:clamp(16px,4.2vw,18px)}
   .comparison .paper-field {flex-direction:column;gap:6vw}
   .comparison .paper-field img:first-child {width:56%}
   .comparison .paper-field img:last-child {width:100%}

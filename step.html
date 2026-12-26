@@ -11,7 +11,7 @@
   <link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="type.css?v=2">
   <link rel="stylesheet" href="article.css?v=graphite2">
-  <link rel="stylesheet" href="juyao.css?v=1">
+  <link rel="stylesheet" href="juyao.css?v=2">
   <script src="type.js?v=2"></script>
 </head>
 <body>
@@ -24,12 +24,7 @@
     <article class="juyao">
       <div class="opening">
         <p class="category">Обучение</p>
-        <h1>Основы Ицюань</h1>
-        <p class="lead">В стойке ученик обхватывает воображаемое дерево. В движении его ладони раздвигают воду, а стопа катит тонкий валик. Как эти образы помогают согласовать работу рук, корпуса и ног?</p>
-        <div class="credits" data-show>
-          <span>Цуй Жуйбинь · «Ицюань цзюйяо»</span>
-          <a class="original-link" href="#contents">Содержание <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
-        </div>
+        <h1 class="long">Основы Ицюань</h1>
         <figure class="cover portrait">
           <div class="portrait-mount">
             <span class="chinese-title" lang="zh">意拳举要</span>
@@ -38,20 +33,7 @@
           </div>
         </figure>
       </div>
-      <nav id="contents" aria-label="Содержание статьи">
-        <ol>
-          <li><a href="#yao"><span>01</span>Мастер Яо Цзунсюнь</a></li>
-          <li><a href="#hunyuan"><span>02</span>Боевой столб</a></li>
-          <li><a href="#standing"><span>03</span>Стояние столбом</a></li>
-          <li><a href="#shili"><span>04</span>Шили. Проба силы</a></li>
-          <li><a href="#mocabu"><span>05</span>Моцабу. Шаг трения</a></li>
-          <li><a href="#chengbao"><span>06</span>Два варианта столба</a></li>
-          <li><a href="#houbu"><span>07</span>Проба силы в движении</a></li>
-          <li><a href="#fali"><span>08</span>Фали. Выброс силы</a></li>
-        </ol>
-      </nav>
       <section class="copy" id="yao" aria-labelledby="heading-yao">
-        <div class="chapter-top"><span>01 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-yao">Развитие Ицюань и мастер Яо Цзунсюнь</h2>
         <p class="byline" data-show>Линь Чжаолунь и Цуй Жуйбинь</p>
         <p data-lines>Господин Яо Цзунсюнь (1917–1985) — выдающийся современный мастер ушу, бывший советник Пекинской ассоциации ушу и председатель Пекинского общества по изучению Ицюань, прямой наследник (преемник традиции) основателя Ицюань господина Ван Сянчжая.</p>
@@ -88,20 +70,34 @@
         <p data-lines>В 1940–1948 годах Яо Цзунсюнь, выступая от имени учителя, одержал победы более чем над 80 китайскими и зарубежными мастерами. Корейский мастер бокса и тхэквондо Ватанабэ после поражения признал: «Даже мастера 8–9 дана не побеждали меня так чисто и легко».</p>
         <p data-lines>Японский мастер дзюдо (5 дан) и кэндо (4 дан) Саваи Кэнъити после поражения от Ван Сянчжая обучался у Яо Цзунсюня; более двадцати раз он пытался одолеть его в спаррингах и внезапных атаках, неизменно терпел поражение, а затем искренне покорился и, вернувшись в Японию, основал стиль Тайкикэн («кулак великой энергии»).</p>
         <p data-lines>В 1940-е годы Яо также прославился в Пекине защитой простых людей от криминальных банд. Ван Сянчжай посвятил любимому преемнику стихотворение:</p>
-        <blockquote class="verse" data-show>
-          <img src="archive-10-0.png" loading="lazy" width="209" height="111" alt="Веер с рукописным стихотворением Ван Сянчжая">
-          <span>Стыжусь, что сам я не достиг вершин, но вместе мы дойдём до цели.</span>
-          <span>Дарю Яо имя Цзисян, чтоб семя кулачной науки не угасло.</span>
-          <span>С юных лет он рос сиротой — я заменю ему отца и мать.</span>
-          <span>Сын мой — учёный книжник, его размах чужд мелким ремесленникам.</span>
-          <span>Такая широта души редка средь смертных, горы и реки тесны его взору.</span>
-          <span>Старик передал учение Цзунсюню — значит, путь наш не погибнет.</span>
-          <span>Стремись же к гармонии и мощи, храня дух родной земли.</span>
-          <span>Пусть сила твоя будет неодолима, а искусство служит народу.</span>
-          <span>Пусть воля не сломится средь ста невзгод, а дух взмывает ввысь.</span>
-          <span>Молчалив и горд в душе, презирает мнимых мастеров.</span>
-          <span>Отвагой способен укротить тигра, а скромностью уступит и кошке.</span>
-        </blockquote>
+        <figure class="dedication" id="poem">
+          <figcaption data-show>
+            <img src="archive-10-0.png" loading="lazy" width="209" height="111" alt="Веер с рукописным стихотворением Ван Сянчжая">
+            <span>Стихотворение Ван Сянчжая</span>
+            <strong>Посвящение Яо Цзунсюню</strong>
+          </figcaption>
+          <blockquote class="verse">
+            <div class="stanza" data-show>
+              <span>Стыжусь, что сам я не достиг вершин, но вместе мы дойдём до цели.</span>
+              <span>Дарю Яо имя Цзисян, чтоб семя кулачной науки не угасло.</span>
+              <span>С юных лет он рос сиротой — я заменю ему отца и мать.</span>
+            </div>
+            <div class="stanza" data-show>
+              <span>Сын мой — учёный книжник, его размах чужд мелким ремесленникам.</span>
+              <span>Такая широта души редка средь смертных, горы и реки тесны его взору.</span>
+              <span>Старик передал учение Цзунсюню — значит, путь наш не погибнет.</span>
+            </div>
+            <div class="stanza" data-show>
+              <span>Стремись же к гармонии и мощи, храня дух родной земли.</span>
+              <span>Пусть сила твоя будет неодолима, а искусство служит народу.</span>
+              <span>Пусть воля не сломится средь ста невзгод, а дух взмывает ввысь.</span>
+            </div>
+            <div class="stanza" data-show>
+              <span>Молчалив и горд в душе, презирает мнимых мастеров.</span>
+              <span>Отвагой способен укротить тигра, а скромностью уступит и кошке.</span>
+            </div>
+          </blockquote>
+        </figure>
         <h3 data-lines>От практики к исследованию</h3>
         <p data-lines>В зрелые годы Яо Цзунсюнь посвятил себя научному осмыслению Ицюань, отвергая мистику и пустое наукообразие. Он говорил ученикам: «Изучая Ицюань, не становитесь драчунами — становитесь учёными и мастерами кулачного искусства».</p>
         <p data-lines>Опираясь на конфуцианство, буддизм, даосизм, а также на современную кинезиологию, физиологию, механику и нейрофизиологию, он дал научное объяснение высшей стадии мастерства (хуацзин — «преображение»): с точки зрения физиологии это стадия автоматизации правильных условных рефлексов при здоровой центральной нервной системе и высшей согласованности сознания, нервов и тела («целостность» — чжэн).</p>
@@ -111,7 +107,6 @@
         <p data-lines>В преклонные годы он написал фундаментальную книгу «Ицюань». Если Ван Сянчжай заложил фундамент нового пути китайского ушу, то Яо Цзунсюнь возвёл на нём величественное здание.</p>
       </section>
       <section class="copy" id="hunyuan" aria-labelledby="heading-hunyuan">
-        <div class="chapter-top"><span>02 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-hunyuan">Практика столба Хуньюань чжуан</h2>
         <p data-lines>Внешняя форма боевого столба Хуньюань чжуан (столба всесторонней силы) отличается от оздоровительного столба. Оздоровительный столб выполняется с параллельной постановкой стоп (Пинбу чжуан), тогда как шаг боевого столба напоминает армейскую команду «вольно»: он обеспечивает мгновенную готовность к противодействию, лёгкость перемещений и устойчивый центр тяжести.</p>
         <h3 data-lines>Методика выполнения (на примере левосторонней стойки)</h3>
@@ -120,45 +115,46 @@
         <p data-lines>Возникает позиция «ни Т, ни восемь» — Динбабу (или Баньбабу). Слишком узкий шаг лишает устойчивости, слишком широкий — подвижности. Вес распределяется в пропорции 30% на переднюю ногу и 70% на заднюю (опорную).</p>
         <figure class="plate diagram">
           <div class="paper-field">
-            <svg class="drawing" viewBox="0 0 820 536" role="img" aria-labelledby="feet-title feet-desc">
-              <title id="feet-title">Левосторонняя стойка Динбабу, вид сверху</title>
-              <desc id="feet-desc">Левая стопа впереди, на ней 30 процентов веса. Правая стопа сзади развёрнута наружу, на ней 70 процентов. Угол между продольными осями стоп от 75 до 90 градусов.</desc>
+            <svg class="drawing" viewBox="0 0 840 626" role="img" aria-labelledby="feet-title feet-desc">
+              <title id="feet-title">Позиция ног Динбабу и распределение веса</title>
+              <desc id="feet-desc">Передняя нога левая, 30 процентов веса. Задняя опорная нога правая, 70 процентов. Колено вперёд, таз назад и вниз. Пунктир показывает направление на цель.</desc>
               <defs>
                 <pattern id="diagonal-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
                   <path d="M1 0V7" stroke-width="1.6" stroke="#424242"/>
                 </pattern>
-                <marker id="nib" markerWidth="18" markerHeight="18" orient="auto-start-reverse" markerUnits="userSpaceOnUse" refX="15" refY="9">
-                  <path d="M3 2 15 9 3 16" stroke="#1b1b1b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
                 <path id="sole-left" d="M-78 3C-78-11-67-19-52-20L-18-22C14-24 34-34 60-23C82-13 87 18 66 27C46 36 23 25 3 21C-21 17-28 25-53 25C-67 25-78 18-78 3Z"/>
               </defs>
-              <g class="guide">
-                <path d="M300 40V481M264 235H336M276 450H328M411 61V483M357 450H710" stroke-dasharray="4 7"/>
-                <path d="M286 450H314M300 436V464M400 80H422M400 450H422"/>
-                <path d="M300 450 716 362M515 365 529 430M640 338 654 406" stroke-dasharray="6 6"/>
+              <path class="guide" stroke-dasharray="8 8" d="M446 60V574"/>
+              <path class="fine" d="M437 60H455M437 574H455"/>
+              <text class="hint" x="473" y="71">Ось направления</text>
+              <text class="hint" x="473" y="113">на цель</text>
+              <g transform="translate(301 244) rotate(-90)" class="sole">
+                <use href="#sole-left" fill="#e1e1e1"/>
+                <path class="detail" d="M46 18Q65 23 68 8"/>
               </g>
-              <g transform="translate(300 219) rotate(-90)" class="sole">
-                <use href="#sole-left" fill="#ddd"/>
-                <path class="detail" d="M-60-8V12M-70 2H-50M-60 2H85M46 18Q65 23 68 8"/>
-              </g>
-              <g transform="translate(562 394) rotate(-12) scale(1 -1)" class="sole">
+              <g transform="translate(618 437.62) rotate(-12) scale(1 -1)" class="sole">
                 <use href="#sole-left" fill="#cecece"/>
                 <use href="#sole-left" fill="url(#diagonal-hatch)"/>
-                <path class="detail" d="M-60-8V12M-70 2H-50M-60 2H85"/>
               </g>
-              <path class="fine" d="M300 345A105 105 0 0 1 402.7 428.2M292 345H308M401 420 404 436"/>
-              <path class="force" d="M300 125V55 "/><path class="force" d="M601 437 664 483"/>
-              <path class="fine" d="M97 224H247L273 200M555 287V320L580 362"/>
-              <g class="legend">
-                <text x="96" y="146" class="amount">30 %</text><text x="96" y="202">Левая</text>
-                <text x="552" y="219" class="amount">70 %</text><text x="552" y="268">Правая</text>
-                <text x="364" y="338">75°–90°</text>
-                <text x="330" y="84">Колено вперёд</text>
-                <text x="574" y="483" text-anchor="end">Таз назад</text>
+              <path class="fine" d="M301 244V540M263 513.08 618 437.62" stroke-dasharray="5 6"/>
+              <path class="fine" d="M301 401A104 104 0 0 1 402.73 483.38M293 401H309M401.07 475.55 404.39 491.2"/>
+              <circle cx="301" cy="505" r="4.3" fill="#222" stroke="none"/>
+              <text x="362" y="379" text-anchor="middle" class="degree">75°–90°</text>
+              <path class="force" d="M301 150V93M290 105 301 93 312 105 M658 471 716 529M700 529H716V513"/>
+              <text x="301" y="66" text-anchor="middle">Колено вперёд</text>
+              <text x="711" y="575" text-anchor="end">Таз назад-вниз</text>
+              <g text-anchor="middle">
+                <text class="amount" x="145" y="203">30 %</text>
+                <text x="145" y="248">Передняя</text><text x="145" y="285">левая нога</text>
+                <text class="amount" x="618" y="237">70 %</text>
+                <text x="618" y="282">Задняя правая</text><text x="618" y="319">нога, опорная</text>
               </g>
+              <path class="fine" d="M145 307V328H224L301 285M618 340V437.62"/>
+              <circle cx="301" cy="285" r="4" fill="#333" stroke="none"/>
+              <circle cx="618" cy="437.62" r="4" fill="#333" stroke="none"/>
             </svg>
           </div>
-          <figcaption data-show><span class="plate-id">02</span><div>Динбабу, вид сверху. На левую стопу приходится 30 % веса, на правую — 70 %. Угол между осями стоп составляет 75°–90°.</div></figcaption>
+          <figcaption data-show><span class="plate-id">02</span><div>Динбабу (Dingbabu). Постановка стоп, распределение веса и направления усилия чжэнли. На левую стопу приходится 30 % веса, на правую — 70 %. Угол между осями стоп — 75°–90°.</div></figcaption>
         </figure>
         <h3 data-lines>Выстраивание тела и противоборствующее усилие (чжэнли)</h3>
         <p data-lines>Левое колено слегка согнуто и чуть направлено вперёд, пальцы ног словно «цепляются» за землю; одновременно правое бедро (тазобедренный сустав) слегка осаживается назад. Возникают противоположные, взаимно натягивающиеся силы — чжэнли, сердцевина Ицюань.</p>
@@ -184,7 +180,6 @@
         <ol class="principles"><li data-show>Высокая концентрация духа.</li><li data-show>Расслабление тела без закрепощения.</li><li data-show>Свободное, естественное дыхание.</li></ol>
       </section>
       <section class="copy" id="standing" aria-labelledby="heading-standing">
-        <div class="chapter-top"><span>03 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-standing">Основы стояния столбом в Ицюань</h2>
         <p data-lines>«Чтобы постичь суть кулачного искусства, начни со стояния столбом». Главный принцип: «нужно стоять в столбе по-настоящему (упорно), но не стоять мёртвым столбом». Форма столба проста, но внутреннее содержание богато и требует постоянной вдумчивой работы сознания.</p>
         <p data-lines>Новичкам следует начинать с оздоровительного столба — в частности, с позиции То бао ши («поддерживание и обхватывание»), не зацикливаясь на идеальной внешней геометрии.</p>
@@ -203,7 +198,6 @@
         <aside class="note" data-show>Примечание к переводу. Здесь Цуй Жуйбинь описывает свой опыт. Ровный пульс и дыхание сами по себе не гарантируют, что продолжать упражнение безопасно.</aside>
       </section>
       <section class="copy" id="shili" aria-labelledby="heading-shili">
-        <div class="chapter-top"><span>04 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-shili">Начальный этап Шили (проба силы)</h2>
         <p data-lines>Если при увеличении амплитуды или перемещении тела ощущение всесторонней силы, обретенное в столбе, теряется, необходим мост от покоя к движению — Шили («проба силы»). Ван Сянчжай писал: «Шили — путь к обретению силы; пробуя силу, познаёшь её, а познав, учишься применять».</p>
         <p data-lines>Это самый обширный и сложный раздел Ицюань, представляющий собой «стояние столбом, развёрнутое в пространстве». К нему переходят, когда в столбе появляется отчётливое ощущение сопротивления среды вокруг тела. Простейшее базовое упражнение — Кайхэ шили (проба силы раскрытия и закрытия).</p>
@@ -224,44 +218,50 @@
         <p data-lines>Главный принцип — «вести силу, как вытягивают шёлковую нить»: чем медленнее и тоньше движение, тем выше эффект.</p>
         <figure class="plate diagram">
           <div class="paper-field">
-            <svg class="drawing" viewBox="0 0 820 580" role="img" aria-labelledby="axes-title axes-desc">
-              <title id="axes-title">Чжэнли. Три пары направлений</title>
-              <desc id="axes-desc">Шесть лучей расходятся от одного центра. Вперёд и назад, влево и вправо, вверх и вниз.</desc>
-              <defs>
-                <radialGradient id="wash" cx="30%" cy="24%" r="79%">
-                  <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d0d0d0"/>
-                </radialGradient>
-                <clipPath id="globe"><circle cx="410" cy="290" r="127"/></clipPath>
-              </defs>
-              <g transform="translate(410 290)">
-                <g class="guide" stroke-dasharray="2 8">
-                  <circle r="195"/><circle r="163"/><path d="M-257 0H257"/>
-                </g>
-                <g class="fine">
-                  <circle r="127" fill="url(#wash)"/>
-                  <ellipse rx="127" ry="47" stroke-dasharray="6 6" opacity=".58"/>
-                  <ellipse rx="51" ry="127" transform="rotate(35)" opacity=".46"/>
-                  <ellipse rx="51" ry="127" transform="rotate(-35)" opacity=".46"/>
-                  <path d="M-127 0A127 47 0 0 0 127 0"/>
+            <svg class="drawing" viewBox="0 0 880 764" role="img" aria-labelledby="axes-title axes-desc">
+              <title id="axes-title">Чжэнли. Единство шести направлений усилия</title>
+              <desc id="axes-desc">В центре Хуньюаньли. Вверх — вытягивание макушки, вырывание. Вниз — осадка, вдавливание. Назад — раскрытие, тяга и разведение. Вперёд — закрытие, толкание и сжатие.</desc>
+              <g transform="translate(440 382)" text-anchor="middle">
+                <circle r="175" stroke-dasharray="7 7.058" stroke="#7d7d7d" stroke-width="2"/>
+                <circle r="110" fill="#e7e7e7" stroke-width="1.75" stroke="#5d5d5d"/>
+                <text class="hint" y="-35">Центр</text>
+                <text class="centre" y="10">Хуньюаньли</text>
+                <text class="hint" y="51">Hunyuanli</text>
+                <g class="rays">
+                  <g>
+                    <path class="force" d="M0-192V-257M-9-247 0-257 9-247M-9-202 0-192 9-202"/>
+                    <path class="force" d="M0 192V257M-9 247 0 257 9 247M-9 202 0 192 9 202"/>
+                  </g>
+                  <g>
+                    <path class="force" d="M204 0H354M344-9 354 0 344 9M214-9 204 0 214 9"/>
+                    <path class="force" d="M-204 0H-354M-344-9-354 0-344 9M-214-9-204 0-214 9"/>
+                  </g>
+                  <g stroke-width="2.35">
+                    <path id="pair-ray" d="M123 0H162M130-6 123 0 130 6M155-6 162 0 155 6" transform="rotate(45)"/>
+                    <use href="#pair-ray" transform="rotate(90)"/><use href="#pair-ray" transform="rotate(180)"/><use href="#pair-ray" transform="rotate(270)"/>
+                  </g>
                 </g>
               </g>
-              <path d="M544 207Q461 393 282 337L357 456H554Z" fill="url(#diagonal-hatch)" opacity=".34" clip-path="url(#globe)" stroke="none"/>
-              <g class="rays">
-                <g><path class="inner-axis" d="M300 353 520 227"/><path class="force" d="M528 222 608 176"/><path class="force" d="M292 358 212 404"/>
-                  <text x="622" y="171">Вперёд</text><text x="198" y="425" text-anchor="end">Назад</text></g>
-                <g><path class="inner-axis" d="M300 227 520 353"/><path class="force" d="M292 222 212 176"/><path class="force" d="M528 358 608 404"/>
-                  <text x="198" y="171" text-anchor="end">Влево</text><text x="622" y="425">Вправо</text></g>
-                <g><path class="inner-axis" d="M410 163V417"/><path class="force" d="M410 154V80"/><path class="force" d="M410 426V500"/>
-                  <text x="410" y="54" text-anchor="middle">Вверх</text><text x="410" y="548" text-anchor="middle">Вниз</text></g>
+              <g text-anchor="middle">
+                <text class="axis-name" x="440" y="55">Вверх</text>
+                <text class="hint" x="440" y="95">Вытягивание макушки / вырывание</text>
+                <text class="axis-name" x="440" y="687">Вниз</text>
+                <text class="hint" x="440" y="727">Осадка / вдавливание</text>
+                <text class="axis-name" x="161" y="275">Назад</text>
+                <text x="161" y="317">Раскрытие</text>
+                <text class="hint" x="161" y="459">Тяга и</text>
+                <text class="hint" x="161" y="495">разведение</text>
+                <text class="axis-name" x="719" y="275">Вперёд</text>
+                <text x="719" y="317">Закрытие</text>
+                <text class="hint" x="719" y="459">Толкание</text>
+                <text class="hint" x="719" y="495">и сжатие</text>
               </g>
-              <circle cx="410" cy="290" r="8" fill="#191919" stroke="#f5f5f5" stroke-width="3"/>
             </svg>
           </div>
-          <figcaption data-show><span class="plate-id">04</span><div>Чжэнли. У движения в каждом направлении есть встречное усилие. Например, руки толкают вперёд, а намерение уже направлено назад.</div></figcaption>
+          <figcaption data-show><span class="plate-id">04</span><div>Чжэнли. Единство шести направлений противоборствующего усилия в столбе и Шили. Вперёд и назад, влево и вправо, вверх и вниз.</div></figcaption>
         </figure>
       </section>
       <section class="copy" id="mocabu" aria-labelledby="heading-mocabu">
-        <div class="chapter-top"><span>05 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-mocabu">Основы Моцабу (шага трения)</h2>
         <p data-lines>Любое боевое действие начинается с работы ног: грамотный шаг позволяет контролировать дистанцию и владеть инициативой. Яо Цзунсюнь определял: «Хороший шаг должен быть гибким, точным и упругим». В Ицюань работа ног называется Моцабу («шаг трения»): стопа при перемещении словно касается и не касается земли, непрерывно «протирая» её в намерении. По сути, это Шили для ног.</p>
         <h3 data-lines>Подготовительное упражнение на месте</h3>
@@ -270,41 +270,47 @@
         <p data-lines>Освоив валик, замените его маленьким шариком и описывайте им эллиптическую дугу, обязательно проходя мимо внутренней лодыжки опорной ноги.</p>
         <figure class="plate diagram">
           <div class="paper-field">
-            <svg class="drawing" viewBox="0 0 820 502" role="img" aria-labelledby="path-title path-desc">
-              <title id="path-title">Моцабу, вид сверху</title>
-              <desc id="path-desc">Вперёд на рисунке — вправо. Опорная правая стопа заштрихована. Левая стопа движется по плавной дуге мимо внутренней лодыжки правой ноги, не касаясь пола.</desc>
-              <path class="guide" stroke-dasharray="5 8" d="M56 317H764M56 199H764M168 77V237M652 77V237M360 110V380M460 110V380"/>
-              <g class="sole" transform="translate(410 317) scale(1 -1)">
+            <svg class="drawing" viewBox="0 0 840 696" role="img" aria-labelledby="path-title path-desc">
+              <title id="path-title">Моцабу. Траектория шага трения</title>
+              <desc id="path-desc">Левая стопа движется по дуге, проходя мимо внутренней лодыжки правой ноги. Колено опорной ноги слегка согнуто. Шаг вперёд — вытаскивание из грязи, шаг назад — катание валика.</desc>
+              <g class="sole ghost">
+                <use href="#sole-left" transform="translate(292 134) rotate(-82)"/>
+                <use href="#sole-left" transform="translate(292 562) rotate(-73)"/>
+              </g>
+              <g class="sole" transform="translate(504 348) rotate(-72) scale(1 -1)">
                 <use href="#sole-left" fill="#ccc"/>
                 <use href="#sole-left" fill="url(#diagonal-hatch)"/>
-                <path class="detail" d="M-60-8V12M-70 2H-50M46 18Q65 23 68 8"/>
               </g>
-              <g class="sole ghost">
-                <use href="#sole-left" x="168" y="129"/><use href="#sole-left" x="652" y="129"/>
-              </g>
-              <path class="fine" stroke-dasharray="4 5" d="M168 129C230 227 590 227 652 129"/>
-              <path class="force" d="M229 118C319 161 501 161 591 118"/><path class="force" d="M590 225C508 265 312 265 230 225"/>
-              <g class="sole">
-                <g transform="translate(410 202.5)">
-                  <g fill="#fdfdfd">
-                    <use href="#sole-left"/>
-                    <path class="detail" d="M-60-8V12M-70 2H-50M46 18Q65 23 68 8"/>
-                    <animateMotion id="stride" begin="indefinite" dur="5s" repeatCount="1" calcMode="spline" keyPoints="0;.25;.75;1" keyTimes="0;.25;.75;1" keySplines=".23 .4 .59 1;.4 0 .6 1;.45 0 .75 .6" path="M0 0 C105.5 0 211 -24.5 242 -73.5 C180 24.5 -180 24.5 -242 -73.5 C-211 -24.5 -105.5 0 0 0"/>
+              <path class="force" d="M292 134C359 33 408 181 408 348S359 663 292 562"/>
+              <g class="sole" transform="translate(408 348)">
+                <g fill="#fdfdfd">
+                  <animateMotion id="stride" begin="indefinite" dur="5s" repeatCount="1" calcMode="spline" keyPoints="0;.25;.75;1" keyTimes="0;.25;.75;1" keySplines=".23 .4 .59 1;.4 0 .6 1;.45 0 .75 .6" path="M0 0C0 -167 -49 -315 -116 -214C-49 -315 0 -167 0 0S-49 315 -116 214C-49 315 0 167 0 0"/>
+                  <g>
+                    <use href="#sole-left" transform="rotate(-86)"/>
+                    <animateTransform id="pivot" attributeName="transform" type="rotate" values="0;4;0;13;0" keyTimes="0;.25;.5;.75;1" begin="stride.begin" end="stride.end" dur="5s"/>
                   </g>
                 </g>
               </g>
-              <circle cx="353" cy="285" r="6" stroke="none" fill="#202020"/>
-              <path class="fine" d="M353 285H234L186 334M456 343L494 385H684"/>
-              <g class="legend">
-                <text text-anchor="middle" x="168" y="66">Назад</text>
-                <text text-anchor="middle" x="652" y="66">Вперёд</text>
-                <text x="75" y="375">Внутренняя</text><text x="75" y="410">лодыжка</text>
-                <text x="494" y="427">Опорная стопа</text>
+              <path class="fine" d="M637 183H535L451 293 445 376M435 362 445 376 457 363M637 460H556L492 396"/>
+              <circle cx="492" cy="396" r="4.25" fill="#181818" stroke="none"/>
+              <g text-anchor="middle">
+                <text class="axis-name" x="143" y="106">Шаг вперёд</text>
+                <text class="hint" x="143" y="153">Вытаскивание</text>
+                <text class="hint" x="143" y="191">из грязи</text>
+                <text class="axis-name" x="143" y="535">Шаг назад</text>
+                <text class="hint" x="143" y="582">Катание</text>
+                <text class="hint" x="143" y="620">валика</text>
+                <text x="637" y="79">Проход мимо</text>
+                <text x="637" y="118">внутренней</text>
+                <text x="637" y="157">лодыжки</text>
+                <text x="637" y="510">Опорная нога</text>
+                <text class="hint" x="637" y="557">Колено слегка</text>
+                <text class="hint" x="637" y="595">согнуто</text>
               </g>
             </svg>
             <button class="trace" type="button" aria-controls="stride" hidden>Показать движение</button>
           </div>
-          <figcaption data-show><span class="plate-id">05</span><div>Моцабу на месте, вид сверху. Заштрихованная правая стопа остаётся на земле. Левая проходит рядом с внутренней лодыжкой правой ноги.</div></figcaption>
+          <figcaption data-show><span class="plate-id">05</span><div>Моцабу (Mocabu). Эллиптическая траектория шага трения, вид сверху. Заштрихованная правая стопа остаётся на земле. Левая проходит мимо внутренней лодыжки правой ноги.</div></figcaption>
         </figure>
         <h3 data-lines>Передвижение вперёд</h3>
         <p data-lines>Поднимая левую ногу, представьте, что вытаскиваете её из густой грязи всей стопой сразу (носок чуть приподнят, чтобы грязь не стащила обувь, макушка тянется вверх, а колено словно подтягивает тонкая нить).</p>
@@ -321,7 +327,6 @@
         <p data-lines>Перенеся вес на правую ногу, аналогично «вытащите» левую из грязи, катите валик назад-вбок (с намерением вперёд), проходя мимо внутренней лодыжки, мягко разворачивайте стопу и опускайте на носок, затем на всю стопу, перенося вес. Сначала шаг вперёд и шаг назад отрабатывают раздельно, затем соединяют в произвольном порядке.</p>
       </section>
       <section class="copy" id="chengbao" aria-labelledby="heading-chengbao">
-        <div class="chapter-top"><span>06 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-chengbao">Столбы Чэнбао чжуан и Хуньюань чжуан</h2>
         <p data-lines>Освоив То бао ши, Кайхэ шили и Моцабу, переходят к Чэнбао чжуан (столбу распирания и обхватывания). Для удобства различают параллельный оздоровительный вариант (Пинбу чэнбао чжуан) и боевой вариант в стойке Саньти/Динбабу (Саньти чэнбао чжуан, он же Хуньюань чжуан).</p>
         <h3 data-lines>Пинбу чэнбао чжуан</h3>
@@ -336,7 +341,6 @@
         <p data-lines>Важнейший элемент — мысленное расширение духа: представьте себя великаном, чья голова упирается в небо, а ноги — в бескрайнюю землю, обхватывающим исполинское дерево с величественным настроем «потягаться высотой с самим Небом».</p>
       </section>
       <section class="copy" id="houbu" aria-labelledby="heading-houbu">
-        <div class="chapter-top"><span>07 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-houbu">Хоубу шили. Проба силы в движении</h2>
         <p data-lines>Настоящий бой невозможен без перемещений, поэтому статическое Шили необходимо соединить с Моцабу — это и есть Хоубу шили (проба силы в живом шаге). Если база в статическом Шили или Моцабу слаба, ошибки сразу проявятся, и придётся вернуться к доработке основы.</p>
         <p data-lines>Лучшее начальное упражнение — толкающе-тянущее Шили в шаге (Туйла шили), которое старые мастера образно называли «вести лодку по суше».</p>
@@ -358,7 +362,6 @@
         <p data-lines>Освоив доску, усложните образ: замените её шаром, погружённым в воду, который норовит выскользнуть в любую сторону — это резко повышает тонкость контроля.</p>
       </section>
       <section class="copy" id="fali" aria-labelledby="heading-fali">
-        <div class="chapter-top"><span>08 / 08</span><a href="#contents">Содержание <span aria-hidden="true">↑</span></a></div>
         <h2 id="heading-fali">Очерк о Фали (выбросе силы)</h2>
         <p data-lines>Яо Цзунсюнь определял: «Фали — это движущая сила эффективного боевого удара». В отличие от бытового или спортивного усилия, боевая мощь (гунли) позволяет выдать целостный удар в любой ситуации — быстро или медленно, на короткой или длинной дистанции, из любого положения.</p>
         <p data-lines>Фали состоит из двух неразрывных фаз: накопления силы (сюйли) и её выброса (фали), а суть процесса — в мгновенной скорости переключения из расслабления в напряжение.</p>
@@ -382,35 +385,31 @@
             <svg class="drawing" viewBox="0 0 820 512" role="img" aria-labelledby="pulley-title pulley-desc">
               <title id="pulley-title">Фали вниз. Образ блока с камнем</title>
               <desc id="pulley-desc">Верёвка переброшена через неподвижный блок. Когда вес тела опускает перекладину слева, камень справа поднимается. В воображении его тяжесть возвращает тело в исходное положение.</desc>
-              <g class="guide" stroke-dasharray="5 7">
-                <path d="M420 39V459 M84 149H708 M199 237V409 M548 270V454"/>
-                <path d="M98 387H300 M466 302H627"/>
-              </g>
-              <path class="fine" d="M364 40H476M410 40V150a10 10 0 0 0 20 0V40" fill="#e1e1e1"/>
-              <circle cx="420" cy="149" r="73" fill="#e7e7e7" stroke-width="2.4"/>
-              <circle cx="420" cy="149" r="61" fill="url(#diagonal-hatch)" stroke-width="1.5"/>
-              <circle cx="420" cy="149" r="46" fill="#f5f5f5"/>
-              <path class="fine" d="M420 103V195 M374 149H466 M388 117 452 181M388 181 452 117"/>
-              <circle cx="420" cy="149" r="11" fill="#333"/>
-              <path d="M199 241 373 85A79 79 0 0 1 499 149V305" stroke-width="4"/>
-              <g class="fine">
-                <path d="M199 241 179 270M199 241 219 270" stroke-width="2.6"/>
-                <rect x="114" y="269" width="170" height="14" rx="6" fill="#d9d9d9"/>
-                <path d="M121 278H278M178 268V284M216 268V284"/>
-                <path d="M499 305 474 351 M499 305 527 349" stroke-width="2.6"/>
+              <path class="fine" d="M363 42H477M412 42V93H428V42"/>
+              <circle cx="420" cy="152" r="77" fill="#e7e7e7" stroke-width="2.4"/>
+              <circle cx="420" cy="152" r="62" fill="url(#diagonal-hatch)" stroke-width="1.5"/>
+              <circle cx="420" cy="152" r="46" fill="#f5f5f5"/>
+              <path class="fine" d="M420 106V198 M374 152H466 M387.47 119.47 452.53 184.53M387.47 184.53 452.53 119.47"/>
+              <circle cx="420" cy="152" r="11" fill="#333"/>
+              <path d="M200 258.86 363.43 95.43A80 80 0 0 1 500 152V305" stroke-width="4"/>
+              <g stroke-width="2.6">
+                <path d="M181 280 200 258.86 219 280"/>
+                <rect x="114" y="280" width="172" height="14" rx="6" fill="#d9d9d9"/>
+                <path d="M181 280V294M219 280V294M475 334 500 305 525 334"/>
               </g>
               <g>
-                <path d="M417 394 443 345 478 334 501 341 523 332 556 350 580 396 562 417 505 430 449 421Z" stroke-width="2.3" fill="#ddd"/>
-                <path d="M417 394 465 386 481 399 510 394 531 380 547 356 580 396 562 417 505 430 449 421Z" fill="url(#diagonal-hatch)" stroke="none"/>
-                <path class="fine" d="M417 394 456 387 472 366 509 355 523 332 M443 345 461 352 472 366 M481 399 507 389 538 363 556 350 M538 363 533 388 557 398 562 417 M456 387 477 420"/>
-                <path d="M475 334Q468 373 483 426 M526 334Q537 375 520 426" stroke-width="3.5"/>
+                <path d="M417 394 443 345 475 334 501 341 525 334 556 350 580 396 562 417 505 430 449 421Z" stroke-width="2.3" fill="#ddd"/>
+                <path d="M417 394 456 387 481 399 507 389 538 363 556 350 580 396 562 417 505 430 449 421Z" fill="url(#diagonal-hatch)" stroke="none"/>
+                <path class="fine" d="M417 394 456 387 472 366 509 355 525 334 M443 345 461 352 472 366 M481 399 507 389 538 363 556 350 M538 363 533 388 557 398 562 417 M456 387 477 425"/>
+                <path d="M475 334Q468 373 483 426 M525 334Q537 375 520 427" stroke-width="3.5"/>
               </g>
-              <path class="force" d="M199 306V390 "/><path class="force" d="M630 389V283"/>
-              <g class="legend">
-                <text x="199" y="439" text-anchor="middle">Вес тела</text>
-                <text x="630" y="253" text-anchor="middle">Камень</text>
-                <text x="552" y="115">Блок</text>
+              <path class="force" d="M200 316V396M189 384 200 396 211 384 M646 396V316M635 328 646 316 657 328"/>
+              <g text-anchor="middle">
+                <text x="200" y="450">Вес тела</text>
+                <text x="646" y="285">Камень</text>
+                <text x="646" y="162">Блок</text>
               </g>
+              <path class="fine" d="M522 152H578"/>
             </svg>
           </div>
           <figcaption data-show><span class="plate-id">08</span><div>Фали вниз. Представьте верёвку, перекинутую через блок. Тело опускается, камень поднимается. В обратном движении тяжесть камня помогает вернуться в стойку.</div></figcaption>
