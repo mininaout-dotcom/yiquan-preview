@@ -132,46 +132,53 @@
         <h3 data-lines>Методика выполнения (на примере левосторонней стойки)</h3>
         <p data-lines>Сосредоточьте дух, встаньте естественно прямо, слегка вытяните всё тело вверх, а затем расслабьте мышцы и сухожилия до состояния «словно расслаблен, но не вял; собран, но не закрепощён». Взгляд направлен вперёд и чуть вверх вдаль, собранный и спокойный.</p>
         <p data-lines>Пятки вместе, носки разведены. Левую ногу выдвиньте вперёд по направлению носка на расстояние, позволяющее свободно приподнять переднюю стопу без помощи задней ноги, затем сместите левую стопу влево примерно на ширину одной стопы.</p>
-        <p data-lines>Возникает позиция «ни Т, ни восемь» — Динбабу (или Баньбабу). Слишком узкий шаг лишает устойчивости, слишком широкий — подвижности. Вес распределяется в пропорции 30% на переднюю ногу и 70% на заднюю (опорную).</p>
-        <figure class="plate diagram">
+        <p id="dingbabu" data-lines>Возникает позиция «ни дин, ни ба» — Динбабу*. Слишком узкий шаг лишает устойчивости, слишком широкий — подвижности. Вес распределяется в пропорции 30% на переднюю ногу и 70% на заднюю (опорную).</p>
+        <aside class="note" role="note" data-show>* Прим. пер.: иероглиф <span lang="zh">丁</span> (дин) напоминает букву «Т» (стопы под прямым углом), а иероглиф <span lang="zh">八</span> (ба, «восемь») — перевёрнутую галочку «∧» (носки симметрично разведены в стороны). Позиция Динбабу занимает промежуточное положение между ними.</aside>
+        <figure id="dingbabu-figure" class="plate diagram">
           <div class="paper-field">
-            <svg class="drawing" viewBox="0 0 840 626" role="img" aria-labelledby="feet-title feet-desc">
+            <svg class="drawing" viewBox="0 0 760 628" role="img" aria-labelledby="feet-title feet-desc">
               <title id="feet-title">Позиция ног Динбабу и распределение веса</title>
-              <desc id="feet-desc">Передняя нога левая, 30 процентов веса. Задняя опорная нога правая, 70 процентов. Колено вперёд, таз назад и вниз. Пунктир показывает направление на цель.</desc>
+              <desc id="feet-desc">Вид сверху. Поперечный промежуток между стопами равен ширине одной стопы. Угол между осями стоп — от 75 до 90 градусов. Левая нога впереди, на ней 30 процентов веса. Правая нога сзади, на ней 70 процентов. Колено вперёд, таз назад и вниз. Пунктир показывает направление на цель.</desc>
               <defs>
                 <pattern id="diagonal-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
                   <path d="M1 0V7" stroke-width="1.6" stroke="#424242"/>
                 </pattern>
                 <path id="sole-left" d="M-78 3C-78-11-67-19-52-20L-18-22C14-24 34-34 60-23C82-13 87 18 66 27C46 36 23 25 3 21C-21 17-28 25-53 25C-67 25-78 18-78 3Z"/>
               </defs>
-              <path class="guide" stroke-dasharray="8 8" d="M446 60V574"/>
-              <path class="fine" d="M437 60H455M437 574H455"/>
-              <text class="hint" x="473" y="71">Ось направления</text>
-              <text class="hint" x="473" y="113">на цель</text>
-              <g transform="translate(301 244) rotate(-90)" class="sole">
+              <path class="guide" stroke-dasharray="8 8" d="M382.062 38V348M382.062 376V592"/>
+              <path class="fine" d="M373.062 38H391.062M373.062 592H391.062"/>
+              <text class="hint" x="408" y="52">Ось направления</text>
+              <text class="hint" x="408" y="90">на цель</text>
+              <g transform="translate(320 236) rotate(-90)" class="sole">
                 <use href="#sole-left" fill="#e1e1e1"/>
                 <path class="detail" d="M46 18Q65 23 68 8"/>
               </g>
-              <g transform="translate(618 437.62) rotate(-12) scale(1 -1)" class="sole">
+              <g transform="translate(491.199 459.611) rotate(-12) scale(1 -1)" class="sole">
                 <use href="#sole-left" fill="#cecece"/>
                 <use href="#sole-left" fill="url(#diagonal-hatch)"/>
               </g>
-              <path class="fine" d="M301 244V540M263 513.08 618 437.62" stroke-dasharray="5 6"/>
-              <path class="fine" d="M301 401A104 104 0 0 1 402.73 483.38M293 401H309M401.07 475.55 404.39 491.2"/>
-              <circle cx="301" cy="505" r="4.3" fill="#222" stroke="none"/>
-              <text x="362" y="379" text-anchor="middle" class="degree">75°–90°</text>
-              <path class="force" d="M301 150V93M290 105 301 93 312 105 M658 471 716 529M700 529H716V513"/>
-              <text x="301" y="66" text-anchor="middle">Колено вперёд</text>
-              <text x="711" y="575" text-anchor="end">Таз назад-вниз</text>
-              <g text-anchor="middle">
-                <text class="amount" x="145" y="203">30 %</text>
-                <text x="145" y="248">Передняя</text><text x="145" y="285">левая нога</text>
-                <text class="amount" x="618" y="237">70 %</text>
-                <text x="618" y="282">Задняя правая</text><text x="618" y="319">нога, опорная</text>
+              <!-- Outer contours include the 2.35 stroke. Both the front sole and the transverse gap measure 60.8765 units. -->
+              <g id="foot-width">
+                <path class="guide" d="M351.6241 193V374M412.5006 350V463"/>
+                <path d="M351.6241 362H412.5006M361.6241 355L351.6241 362L361.6241 369M402.5006 355L412.5006 362L402.5006 369"/>
+                <text x="298" y="372" text-anchor="end">Ширина стопы</text>
               </g>
-              <path class="fine" d="M145 307V328H224L301 285M618 340V437.62"/>
-              <circle cx="301" cy="285" r="4" fill="#333" stroke="none"/>
-              <circle cx="618" cy="437.62" r="4" fill="#333" stroke="none"/>
+              <path class="fine" d="M320 236V527M274 505.78L491.199 459.611" stroke-dasharray="5 6"/>
+              <path class="fine" d="M320 448A48 48 0 0 1 366.95 486.02M313 448H327M365.5 479.17 368.41 492.87"/>
+              <circle cx="320" cy="496" r="4.3" fill="#222" stroke="none"/>
+              <text x="296" y="462" text-anchor="end">75°–90°</text>
+              <path class="force" d="M320 140V85M309 97 320 85 331 97 M531 496 589 554M573 554H589V538"/>
+              <text x="350" y="57" text-anchor="end">Колено вперёд</text>
+              <text x="560" y="601" text-anchor="middle">Таз назад-вниз</text>
+              <g text-anchor="middle">
+                <text class="amount" x="142" y="193">30 %</text>
+                <text x="142" y="235">Передняя</text><text x="142" y="272">левая нога</text>
+                <text class="amount" x="579" y="216">70 %</text>
+                <text x="579" y="258">Задняя правая</text><text x="579" y="295">нога, опорная</text>
+              </g>
+              <path class="fine" d="M142 292V310H232L320 277M579 315V358L491.199 459.611"/>
+              <circle cx="320" cy="277" r="4" fill="#333" stroke="none"/>
+              <circle cx="491.199" cy="459.611" r="4" fill="#333" stroke="none"/>
             </svg>
           </div>
           <figcaption data-show><span class="plate-id">02</span><div>Динбабу (Dingbabu). Постановка стоп, распределение веса и направления усилия чжэнли. На левую стопу приходится 30 % веса, на правую — 70 %. Угол между осями стоп — 75°–90°.</div></figcaption>
