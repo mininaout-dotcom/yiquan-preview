@@ -126,8 +126,12 @@ dialog.leaving::backdrop {animation:fade .21s ease-in reverse}
 dt,dd span {font-size:14px;color:var(--soft)}
 dd {font-size:17px}
 dd span {display:block;margin-top:3px}
-dd .text-link {font-size:14px;margin-top:7px;gap:8px}
-.phone {width:100%;font-size:16px;min-height:54px}
+.booking-address {
+  display:block;width:fit-content;text-decoration:underline 1px var(--line);text-underline-offset:.17em;
+  transition:text-decoration-color .2s
+}
+.booking-address:hover,.booking-address:focus-visible {text-decoration-color:currentColor}
+.phone {width:100%;font-size:16px;min-height:54px;padding-inline:1.45em}
 .copy-number {justify-content:center;margin:10px auto -12px;padding:12px 0;gap:7px;font-size:14px}
 .copy-number .icon {width:17px;height:17px}
 html.lenis,html.lenis body {height:auto}
