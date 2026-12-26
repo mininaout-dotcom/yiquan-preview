@@ -73,29 +73,30 @@
 
 /* Стихотворение на веере */
 .juyao .dedication {
-  display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;
-  column-gap:6%;max-width:1260px;padding:clamp(46px,5vw,85px) 4%;
-  background:#f4f3ef;margin-block:clamp(46px,5vw,94px);scroll-margin-top:5vh;
-  font-family:Georgia,"Times New Roman",serif;
+  display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;text-align:left;
+  max-width:47em;padding:clamp(42px,4.2vw,78px) 5%;
+  background:var(--paper);margin-block:clamp(45px,4.8vw,90px);scroll-margin-top:5vh;
 }
-.dedication .fan {grid-row:span 2}
 .dedication img {
-  width:min(100%,358px);height:auto;margin:auto;
-  mix-blend-mode:multiply;filter:grayscale(1) sepia(.1);
+  width:min(80%,306px);height:auto;margin:0 0 1.8em;
+  mix-blend-mode:multiply;filter:grayscale(1) sepia(.09);
 }
 .dedication .verse {
-  border:0;padding:0;max-width:none;margin:0;font-size:clamp(18px,1.47vw,22px);
-  letter-spacing:-.014em;font-weight:400;line-height:1.47;
+  border:0;padding:0;max-width:none;margin:0;
+  font:inherit;line-height:1.48;letter-spacing:-.025em;
 }
 .poem-title {
-  font-size:1.44em;letter-spacing:-.034em;line-height:1.17;
-  text-wrap:balance;margin-bottom:1.13em;
+  font-size:1.4em;font-weight:435;letter-spacing:-.045em;line-height:1.14;
+  text-wrap:balance;margin-bottom:1.2em;
 }
-.dedication .verse .stanza span {margin:0;text-wrap:balance}
-.stanza + .stanza {margin-top:1em}
+.dedication .verse .stanza span {margin:0;padding:0;text-indent:0;text-wrap:balance}
+.stanza + .stanza {margin-top:1.2em}
 .dedication .poet {
-  text-align:right;margin:1.45em 0 0;font-size:clamp(20px,1.65vw,26px);
-  font-style:italic;letter-spacing:-.02em;color:var(--ink);
+  margin-top:2.5em;font-size:.91em;
+  font-weight:420;letter-spacing:-.025em;color:#686868;
+}
+@media (max-width:430px) {
+  .stanza br {display:none}
 }
 
 .juyao .posture {margin-block:2.1em;border-bottom:1px solid var(--line)}
@@ -112,7 +113,8 @@
   font-size:.8em;max-width:43.75em;line-height:1.54;letter-spacing:-.015em;color:#535353;
   margin-top:2em;padding-top:1.25em;border-top:1px solid var(--line);
 }
-.juyao .colophon {margin-top:4em}
+.juyao .colophon {margin-top:2.5em}
+.colophon a {color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 .juyao .paper-field img {filter:grayscale(1) sepia(.09)}
 .juyao .document img {width:min(100%,800px)}
 .juyao .document img[width="499"] {width:min(100%,640px)}
@@ -151,12 +153,6 @@ svg.drawing {
 .trace[data-playing]::before {background:currentColor;border:0;width:.63em;height:.63em}
 @media (hover:hover) {
   .trace:hover {background:var(--ink);color:#fff;border-color:var(--ink)}
-}
-@media (max-width:1060px) {
-  .juyao .dedication {grid-template-columns:minmax(0,max-content);justify-content:center;max-width:43em;padding-inline:5%}
-  .dedication .fan {grid-row:auto;margin-bottom:1.8em}
-  .dedication img {width:min(79%,306px)}
-  .poem-title {text-align:center}
 }
 @media (max-width:800px) {
   .juyao .portrait-mount {grid-template-columns:1fr 64% 1fr}
